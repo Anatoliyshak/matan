@@ -1,0 +1,2427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Математический анализ · 3 семестр</title>
+
+  <!-- Google Fonts: Source Serif 4, Inter, IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX 0.16.11 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* ==================== DESIGN TOKENS ==================== */
+    :root {
+      --bg: #FAF9F5;
+      --surface: #FFFFFF;
+      --surface-2: #F3F1EA;
+      --ink: #18181B;
+      --ink-2: #52525B;
+      --muted: #71717A;
+      --border: #E4E2D8;
+      --accent: #1D4ED8;
+      --accent-tint: #EFF4FF;
+      --warn: #991B1B;
+      --warn-tint: #FEF2F2;
+      --svg-fill: rgba(29, 78, 216, 0.08);
+      --svg-warn-fill: rgba(153, 27, 27, 0.08);
+      --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --radius: 5px;
+    }
+
+    html.dark {
+      --bg: #141413;
+      --surface: #1C1C1A;
+      --surface-2: #242421;
+      --ink: #ECEBE6;
+      --ink-2: #A1A09A;
+      --muted: #84837D;
+      --border: #2E2E2A;
+      --accent: #60A5FA;
+      --accent-tint: rgba(96, 165, 250, 0.12);
+      --warn: #F87171;
+      --warn-tint: rgba(248, 113, 113, 0.12);
+      --svg-fill: rgba(96, 165, 250, 0.12);
+      --svg-warn-fill: rgba(248, 113, 113, 0.12);
+    }
+
+    /* ==================== BASE & RESET ==================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: var(--font-serif);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    p {
+      margin: 0 0 0.75rem 0;
+    }
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ==================== LAYOUT ==================== */
+    .container {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* ==================== HEADER ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 60px;
+      padding: 0.6rem 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.05rem;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--radius);
+      padding: 0.42rem 0.78rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+      background-color: var(--surface-2);
+    }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background-color: var(--accent-tint);
+      border-color: var(--border);
+      font-weight: 600;
+    }
+
+    .icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-2);
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.12s ease, background-color 0.12s ease;
+    }
+
+    .icon-btn:hover {
+      color: var(--ink);
+      background-color: var(--surface-2);
+    }
+
+    /* ==================== MAIN ==================== */
+    main {
+      flex: 1;
+      padding: 2rem 0 3.5rem;
+    }
+
+    /* ==================== SUB-NAVIGATION / FILTERS ==================== */
+    .sub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .sub-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.38rem 0.75rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      color: var(--ink-2);
+      cursor: pointer;
+      transition: all 0.12s ease;
+    }
+
+    .sub-btn:hover {
+      color: var(--ink);
+      background: var(--surface-2);
+    }
+
+    .sub-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    html.dark .sub-btn.active {
+      color: #141413;
+      font-weight: 600;
+    }
+
+    /* ==================== TYPOGRAPHY & THEORY BLOCKS ==================== */
+    .section-heading {
+      font-size: 1.6rem;
+      line-height: 1.25;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .theory-body h3 {
+      font-size: 1.12rem;
+      margin: 1.5rem 0 0.6rem;
+    }
+
+    .theory-body ul, .theory-body ol {
+      margin: 0.4rem 0 0.9rem;
+      padding-left: 1.4rem;
+    }
+
+    .theory-body li {
+      margin-bottom: 0.4rem;
+    }
+
+    .formula-block {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.1rem;
+      margin: 0.9rem 0;
+    }
+
+    .warn-block {
+      background: var(--warn-tint);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--warn);
+      border-radius: var(--radius);
+      padding: 0.9rem 1.1rem;
+      margin: 0.9rem 0;
+    }
+
+    .warn-block strong {
+      color: var(--warn);
+    }
+
+    .worked-example {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      margin-top: 1.75rem;
+    }
+
+    .worked-example-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+      display: block;
+    }
+
+    .worked-example h3 {
+      margin-top: 0;
+      margin-bottom: 0.75rem;
+    }
+
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.9rem 0;
+      font-size: 0.92rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .ref-table th, .ref-table td {
+      padding: 0.55rem 0.8rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .ref-table th {
+      background: var(--surface-2);
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--ink-2);
+    }
+
+    .ref-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* ==================== VARIANT PICKER ==================== */
+    .variant-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
+      gap: 0.45rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .variant-btn {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      padding: 0.48rem 0.6rem;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-2);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.12s ease;
+    }
+
+    .variant-btn:hover {
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .variant-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+
+    html.dark .variant-btn.active {
+      color: #141413;
+    }
+
+    /* ==================== SEARCH & BANK ==================== */
+    .search-row {
+      position: relative;
+      margin-bottom: 1.25rem;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.55rem 0.85rem 0.55rem 2.35rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    /* ==================== EXAM BAR (90 MIN) ==================== */
+    .exam-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 1.5rem;
+    }
+
+    .timer-display {
+      font-family: var(--font-mono);
+      font-size: 1.65rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .timer-display.expired {
+      color: var(--warn);
+    }
+
+    .timer-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .exam-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.78rem;
+      font-size: 0.84rem;
+      font-weight: 500;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-2);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--accent);
+    }
+
+    html.dark .btn-primary {
+      color: #141413;
+      font-weight: 600;
+    }
+
+    .btn.active-state {
+      background: var(--accent-tint);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ==================== TASK CARD ==================== */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+    }
+
+    .task-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .task-label {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    .task-variants {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .variant-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-2);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .variant-link:hover {
+      color: var(--accent);
+    }
+
+    .task-statement {
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--ink);
+      margin-bottom: 1rem;
+    }
+
+    .task-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .link-subtle {
+      background: none;
+      border: none;
+      padding: 0.25rem 0.4rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+    }
+
+    .link-subtle:hover {
+      color: var(--ink);
+    }
+
+    /* Expandable panels inside task card */
+    .task-panel {
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.94rem;
+    }
+
+    .hint-item {
+      padding: 0.55rem 0.8rem;
+      margin-bottom: 0.45rem;
+      background: var(--surface-2);
+      border-left: 2px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+
+    .hint-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .hint-num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-right: 0.45rem;
+    }
+
+    .solution-note {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      background: var(--surface-2);
+      border-radius: var(--radius);
+      font-size: 0.85rem;
+      color: var(--ink-2);
+    }
+
+    .answer-box {
+      display: inline-block;
+      padding: 0.45rem 0.85rem;
+      background: var(--accent-tint);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-weight: 500;
+    }
+
+    /* ==================== SVG DIAGRAMS ==================== */
+    .diagram-figure {
+      margin: 0.85rem auto 1rem;
+      padding: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 380px;
+      text-align: center;
+    }
+
+    .diagram-figure svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .diagram-figure figcaption {
+      margin-top: 0.45rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ==================== KATEX OVERFLOW ==================== */
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 0.35rem 0.1rem;
+      margin: 0.65rem 0 !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .katex {
+      font-size: 1.03em;
+    }
+
+    /* ==================== FOOTER ==================== */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .empty-state {
+      padding: 2rem;
+      text-align: center;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    @media (max-width: 640px) {
+      .task-card {
+        padding: 1rem;
+      }
+      .worked-example {
+        padding: 1rem;
+      }
+      .header-inner {
+        padding: 0.5rem 0;
+      }
+      .brand-title {
+        font-size: 1.08rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== HEADER ==================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-title">Матан · 3 семестр</span>
+        <span class="brand-sub">Справочник и разбор билетов</span>
+      </div>
+
+      <div class="header-right">
+        <nav class="main-nav" aria-label="Основная навигация">
+          <button type="button" class="nav-btn active" data-tab="theory">Теория</button>
+          <button type="button" class="nav-btn" data-tab="variants">Билеты</button>
+          <button type="button" class="nav-btn" data-tab="bank">Банк задач</button>
+          <button type="button" class="nav-btn" data-tab="exam">Пробная</button>
+        </nav>
+
+        <button type="button" id="theme-toggle" class="icon-btn" title="Переключить тему" aria-label="Переключить тему">
+          <!-- Sun / Moon SVG injected by JS -->
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+    <div id="app" class="container"></div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Математический анализ · 3 семестр · 12 вариантов, 41 уникальная задача</span>
+      <span>Справочник для подготовки к контрольной работе</span>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      const r = String.raw;
+
+      // ==================== ICONS (15px monochrome stroke) ====================
+      const ICONS = {
+        sun: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+        moon: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+        search: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>'
+      };
+
+      // ==================== THEME MANAGEMENT ====================
+      const themeBtn = document.getElementById('theme-toggle');
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle('dark', isDark);
+        themeBtn.innerHTML = isDark ? ICONS.sun : ICONS.moon;
+        try { localStorage.setItem('matan3_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      }
+
+      let initialDark = false;
+      try {
+        const saved = localStorage.getItem('matan3_theme');
+        if (saved === 'dark') initialDark = true;
+      } catch (_) {}
+      applyTheme(initialDark);
+
+      themeBtn.addEventListener('click', () => {
+        applyTheme(!document.documentElement.classList.contains('dark'));
+      });
+
+      // ==================== SVG HELPERS ====================
+      function svgWrap(vb, inner, id) {
+        return `<svg viewBox="${vb}" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" font-size="11">
+          <defs>
+            <marker id="a-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--ink)"/>
+            </marker>
+            <marker id="ac-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)"/>
+            </marker>
+            <marker id="aw-${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--warn)"/>
+            </marker>
+          </defs>
+          ${inner}
+        </svg>`;
+      }
+
+      function axes2D(ox, oy, w, h, lx, ly, id) {
+        return `
+          <line x1="16" y1="${oy}" x2="${w - 14}" y2="${oy}" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#a-${id})"/>
+          <line x1="${ox}" y1="${h - 14}" x2="${ox}" y2="14" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#a-${id})"/>
+          <text x="${w - 12}" y="${oy - 6}" fill="var(--ink)" font-style="italic">${lx}</text>
+          <text x="${ox + 7}" y="18" fill="var(--ink)" font-style="italic">${ly}</text>
+          <text x="${ox - 12}" y="${oy + 13}" fill="var(--muted)">0</text>`;
+      }
+
+      function axes3D(ox, oy, id) {
+        return `
+          <line x1="${ox}" y1="${oy}" x2="${ox}" y2="16" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#a-${id})"/>
+          <line x1="${ox}" y1="${oy}" x2="${ox + 115}" y2="${oy}" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#a-${id})"/>
+          <line x1="${ox}" y1="${oy}" x2="${ox - 64}" y2="${oy + 56}" stroke="var(--ink)" stroke-width="1.1" marker-end="url(#a-${id})"/>
+          <text x="${ox + 7}" y="20" fill="var(--ink)" font-style="italic">z</text>
+          <text x="${ox + 112}" y="${oy - 6}" fill="var(--ink)" font-style="italic">y</text>
+          <text x="${ox - 74}" y="${oy + 58}" fill="var(--ink)" font-style="italic">x</text>`;
+      }
+
+      // ==================== 39 BESPOKE TEXTBOOK SVG DIAGRAMS ====================
+      const DIAGRAMS = {
+        // 5 Theory diagrams
+        th_t1: {
+          caption: 'Полуокружность радиуса R = 2, угол t и элемент дуги ds = 2 dt.',
+          svg: svgWrap('0 0 340 185', `
+            ${axes2D(170, 152, 340, 185, 'x', 'y', 'th1')}
+            <path d="M 250 152 A 80 80 0 0 0 90 152" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+            <line x1="170" y1="152" x2="226" y2="96" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 3"/>
+            <path d="M 196 152 A 26 26 0 0 0 188 134" fill="none" stroke="var(--ink)" stroke-width="1.1"/>
+            <path d="M 234 104 A 80 80 0 0 0 218 88" fill="none" stroke="var(--warn)" stroke-width="3.5"/>
+            <circle cx="250" cy="152" r="2.8" fill="var(--accent)"/><circle cx="90" cy="152" r="2.8" fill="var(--accent)"/>
+            <text x="200" y="143" fill="var(--ink)" font-style="italic">t</text>
+            <text x="234" y="90" fill="var(--warn)" font-weight="600">ds = 2dt</text>
+            <text x="247" y="167" fill="var(--ink)">2</text>
+            <text x="80" y="167" fill="var(--ink)">−2</text>
+            <text x="176" y="66" fill="var(--ink)">2</text>
+          `, 'th1')
+        },
+        th_t2: {
+          caption: 'Контур ΔOAB с положительным обходом (против часовой стрелки) и область D.',
+          svg: svgWrap('0 0 340 190', `
+            ${axes2D(75, 155, 340, 190, 'x', 'y', 'th2')}
+            <polygon points="75,155 215,155 75,45" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="125" y1="155" x2="162" y2="155" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ac-th2)"/>
+            <line x1="160" y1="112" x2="128" y2="87" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ac-th2)"/>
+            <line x1="75" y1="84" x2="75" y2="116" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ac-th2)"/>
+            <text x="108" y="128" fill="var(--accent)" font-weight="600" font-style="italic">D</text>
+            <text x="210" y="172" fill="var(--ink)">A(2, 0)</text>
+            <text x="83" y="48" fill="var(--ink)">B(0, 2)</text>
+          `, 'th2')
+        },
+        th_t3: {
+          caption: 'Параболоид z = x² + y² при z ≤ 2 и его проекция D (круг r ≤ √2) на плоскость Oxy.',
+          svg: svgWrap('0 0 380 185', `
+            ${axes3D(100, 130, 'th3')}
+            <path d="M 55 58 Q 100 192 145 58" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="1.8"/>
+            <ellipse cx="100" cy="58" rx="45" ry="12" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="148" y="61" fill="var(--ink)">z = 2</text>
+            <line x1="198" y1="18" x2="198" y2="168" stroke="var(--border)" stroke-dasharray="4 3"/>
+            <g transform="translate(200,0)">
+              ${axes2D(90, 95, 175, 185, 'x', 'y', 'th3')}
+              <circle cx="90" cy="95" r="48" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="1.8"/>
+              <line x1="90" y1="95" x2="124" y2="61" stroke="var(--ink)" stroke-width="1.2" marker-end="url(#a-th3)"/>
+              <text x="104" y="74" fill="var(--ink)">r = √2</text>
+              <text x="64" y="114" fill="var(--accent)" font-style="italic" font-weight="600">D</text>
+            </g>
+          `, 'th3')
+        },
+        th_t4: {
+          caption: 'Часть плоскости x + y + z = 2 в первом октанте с верхней нормалью n = (1, 1, 1) и проекцией Dxy.',
+          svg: svgWrap('0 0 380 185', `
+            ${axes3D(105, 120, 'th4')}
+            <polygon points="56,162 178,120 105,46" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="1.8"/>
+            <line x1="114" y1="108" x2="148" y2="62" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-th4)"/>
+            <text x="150" y="58" fill="var(--warn)" font-weight="600">n = (1,1,1)</text>
+            <text x="44" y="172" fill="var(--ink)">2</text>
+            <text x="176" y="135" fill="var(--ink)">2</text>
+            <text x="92" y="48" fill="var(--ink)">2</text>
+            <line x1="205" y1="18" x2="205" y2="168" stroke="var(--border)" stroke-dasharray="4 3"/>
+            <g transform="translate(208,0)">
+              ${axes2D(42, 145, 168, 185, 'x', 'y', 'th4')}
+              <polygon points="42,145 132,145 42,55" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="1.8"/>
+              <text x="60" y="125" fill="var(--accent)" font-style="italic">Dxy</text>
+              <text x="129" y="160" fill="var(--ink)">2</text>
+              <text x="30" y="58" fill="var(--ink)">2</text>
+            </g>
+          `, 'th4')
+        },
+        th_t5: {
+          caption: 'Порог сходимости ряда Дирихле Σ 1/nᵖ (p > 1) и иерархия скоростей роста при n → ∞.',
+          svg: svgWrap('0 0 380 132', `
+            <text x="14" y="20" fill="var(--ink)" font-weight="600">Ряд Дирихле Σ 1/nᵖ:</text>
+            <line x1="20" y1="48" x2="360" y2="48" stroke="var(--ink)" stroke-width="1.3" marker-end="url(#a-th5)"/>
+            <line x1="20" y1="48" x2="190" y2="48" stroke="var(--warn)" stroke-width="3.5"/>
+            <line x1="190" y1="48" x2="350" y2="48" stroke="var(--accent)" stroke-width="3.5"/>
+            <circle cx="190" cy="48" r="4.5" fill="var(--bg)" stroke="var(--warn)" stroke-width="2"/>
+            <text x="180" y="68" fill="var(--ink)" font-weight="600">p = 1</text>
+            <text x="48" y="38" fill="var(--warn)">Расходится (p ≤ 1)</text>
+            <text x="220" y="38" fill="var(--accent)">Сходится (p &gt; 1)</text>
+            <text x="14" y="96" fill="var(--ink)" font-weight="600">Шкала роста:</text>
+            <rect x="14" y="104" width="352" height="22" rx="4" fill="var(--svg-fill)" stroke="var(--border)"/>
+            <text x="190" y="119" text-anchor="middle" fill="var(--ink)" font-size="10.5">ln(ln n)  ≪  ln n  ≪  nᵖ (p&gt;0)  ≪  aⁿ (a&gt;1)  ≪  n!  ≪  nⁿ</text>
+          `, 'th5')
+        },
+
+        // Topic 1 (8 diagrams)
+        t1_1: {
+          caption: 'Отрезок BC от (0, 0) до (1, 2): y = 2x, ds = √5 dx.',
+          svg: svgWrap('0 0 300 175', `
+            ${axes2D(55, 145, 300, 175, 'x', 'y', 't11')}
+            <line x1="55" y1="145" x2="145" y2="35" stroke="var(--accent)" stroke-width="2.2"/>
+            <line x1="145" y1="35" x2="145" y2="145" stroke="var(--muted)" stroke-dasharray="4 3"/>
+            <circle cx="55" cy="145" r="3" fill="var(--accent)"/><circle cx="145" cy="35" r="3" fill="var(--accent)"/>
+            <text x="152" y="38" fill="var(--ink)">C(1, 2)</text>
+            <text x="92" y="160" fill="var(--muted)">Δx = 1</text>
+            <text x="152" y="95" fill="var(--muted)">Δy = 2</text>
+            <text x="68" y="80" fill="var(--accent)" font-weight="600">y = 2x</text>
+          `, 't11')
+        },
+        t1_2: {
+          caption: 'Ломаная ABC на плоскости: A(1,1), B(2,3), C(4,−1).',
+          svg: svgWrap('0 0 320 185', `
+            ${axes2D(42, 125, 320, 185, 'x', 'y', 't12')}
+            <polyline points="90,96 138,38 234,154" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+            <circle cx="90" cy="96" r="3" fill="var(--accent)"/>
+            <circle cx="138" cy="38" r="3" fill="var(--accent)"/>
+            <circle cx="234" cy="154" r="3" fill="var(--accent)"/>
+            <text x="54" y="92" fill="var(--ink)">A(1,1)</text>
+            <text x="145" y="36" fill="var(--ink)">B(2,3)</text>
+            <text x="240" y="158" fill="var(--ink)">C(4,−1)</text>
+            <text x="72" y="60" fill="var(--muted)">|AB| = √5</text>
+            <text x="196" y="86" fill="var(--muted)">|BC| = 2√5</text>
+          `, 't12')
+        },
+        t1_3: {
+          caption: 'Цепная линия y = a ch(x/a) на [0; a] и абсцисса центра тяжести xc = 2a/(e+1).',
+          svg: svgWrap('0 0 310 175', `
+            ${axes2D(52, 142, 310, 175, 'x', 'y', 't13')}
+            <path d="M 52 102 Q 136 102 220 40" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+            <line x1="142" y1="142" x2="142" y2="80" stroke="var(--warn)" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="220" y1="142" x2="220" y2="40" stroke="var(--muted)" stroke-dasharray="3 3"/>
+            <circle cx="142" cy="142" r="3" fill="var(--warn)"/>
+            <text x="122" y="158" fill="var(--warn)" font-weight="600">xc ≈ 0.54a</text>
+            <text x="216" y="157" fill="var(--ink)">a</text>
+            <text x="36" y="105" fill="var(--ink)">a</text>
+          `, 't13')
+        },
+        t1_4: {
+          caption: 'Контур ΔABC: на гипотенузе AB выполняется x + y = 1, длина |AB| = √2.',
+          svg: svgWrap('0 0 280 175', `
+            ${axes2D(55, 145, 280, 175, 'x', 'y', 't14')}
+            <polygon points="55,145 170,145 55,30" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="165" y="162" fill="var(--ink)">A(1,0)</text>
+            <text x="64" y="34" fill="var(--ink)">B(0,1)</text>
+            <text x="118" y="78" fill="var(--accent)">x + y = 1</text>
+          `, 't14')
+        },
+        t1_5: {
+          caption: 'Коническая винтовая линия x = eᵗ cos t, y = eᵗ sin t, z = eᵗ на конусе.',
+          svg: svgWrap('0 0 300 185', `
+            ${axes3D(145, 148, 't15')}
+            <line x1="145" y1="148" x2="78" y2="34" stroke="var(--border)" stroke-width="1.3"/>
+            <line x1="145" y1="148" x2="212" y2="34" stroke="var(--border)" stroke-width="1.3"/>
+            <path d="M 145 142 C 156 136, 158 122, 138 116 C 118 110, 116 92, 152 84 C 188 76, 194 52, 136 42" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+            <text x="176" y="48" fill="var(--ink)">ds = √3 eᵗ dt</text>
+          `, 't15')
+        },
+        t1_6: {
+          caption: 'Эвольвента окружности (t ∈ [0; 2π]): радиус-вектор √(x²+y²) = a√(1+t²).',
+          svg: svgWrap('0 0 300 185', `
+            ${axes2D(145, 98, 300, 185, 'x', 'y', 't16')}
+            <circle cx="145" cy="98" r="18" fill="none" stroke="var(--muted)" stroke-dasharray="3 3"/>
+            <path d="M 163 98 C 165 72, 128 58, 102 78 C 74 102, 88 150, 148 158 C 210 164, 244 112, 224 46" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+            <line x1="145" y1="98" x2="224" y2="46" stroke="var(--muted)" stroke-dasharray="4 3"/>
+            <text x="180" y="64" fill="var(--ink)">a√(1+t²)</text>
+          `, 't16')
+        },
+        t1_7: {
+          caption: 'Дуга параболы y = x² от A(0, 0) до B(2, 4).',
+          svg: svgWrap('0 0 290 175', `
+            ${axes2D(55, 148, 290, 175, 'x', 'y', 't17')}
+            <path d="M 55 148 Q 120 148 175 32" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+            <circle cx="55" cy="148" r="3" fill="var(--accent)"/><circle cx="175" cy="32" r="3" fill="var(--accent)"/>
+            <text x="182" y="36" fill="var(--ink)">B(2, 4)</text>
+            <text x="136" y="102" fill="var(--accent)" font-style="italic">y = x²</text>
+          `, 't17')
+        },
+        t1_8: {
+          caption: 'Винтовая линия в R³: расстояние до оси Ox равно √(y² + z²).',
+          svg: svgWrap('0 0 300 185', `
+            ${axes3D(130, 138, 't18')}
+            <path d="M 92 162 C 122 152, 182 112, 182 44" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+            <line x1="130" y1="138" x2="182" y2="44" stroke="var(--warn)" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text x="156" y="104" fill="var(--warn)" font-weight="600">r = √(y²+z²)</text>
+            <text x="188" y="44" fill="var(--ink)">t = π/2</text>
+          `, 't18')
+        },
+
+        // Topic 2 (7 diagrams)
+        t2_1: {
+          caption: 'Контур Γ в плоскости z = 2 − 2x над кругом x² + y² ≤ 1 и верхняя нормаль n = (2, 0, 1).',
+          svg: svgWrap('0 0 320 185', `
+            ${axes3D(148, 135, 't21')}
+            <ellipse cx="148" cy="135" rx="48" ry="16" fill="var(--svg-fill)" stroke="var(--muted)" stroke-dasharray="3 3"/>
+            <ellipse cx="148" cy="76" rx="52" ry="20" transform="rotate(-18 148 76)" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="148" y1="76" x2="170" y2="28" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t21)"/>
+            <text x="176" y="34" fill="var(--warn)" font-weight="600">n = (2, 0, 1)</text>
+            <text x="202" y="140" fill="var(--muted)">x² + y² ≤ 1</text>
+          `, 't21')
+        },
+        t2_2: {
+          caption: 'Обход контура по часовой стрелке (отрицательная ориентация C⁻): в формуле Грина ставится минус.',
+          svg: svgWrap('0 0 300 185', `
+            ${axes2D(52, 152, 300, 185, 'x', 'y', 't22')}
+            <path d="M 52 152 Q 134 152 198 38 L 198 152 Z" fill="var(--svg-warn-fill)" stroke="var(--ink)" stroke-width="1.6"/>
+            <line x1="120" y1="124" x2="152" y2="96" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t22)"/>
+            <line x1="198" y1="76" x2="198" y2="116" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t22)"/>
+            <line x1="152" y1="152" x2="110" y2="152" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t22)"/>
+            <text x="194" y="168" fill="var(--ink)">2</text>
+            <text x="206" y="48" fill="var(--ink)" font-style="italic">y = x²</text>
+            <text x="66" y="48" fill="var(--warn)" font-weight="600">Обход C⁻ (−)</text>
+          `, 't22')
+        },
+        t2_3: {
+          caption: 'Четверть эллипса x² + y²/9 = 1 от M(1, 0) до N(0, 3).',
+          svg: svgWrap('0 0 280 185', `
+            ${axes2D(62, 152, 280, 185, 'x', 'y', 't23')}
+            <path d="M 118 152 A 56 112 0 0 0 62 40" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+            <path d="M 106 88 L 96 68" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ac-t23)"/>
+            <text x="118" y="168" fill="var(--ink)">M(1, 0)</text>
+            <text x="70" y="42" fill="var(--ink)">N(0, 3)</text>
+          `, 't23')
+        },
+        t2_4: {
+          caption: 'Замыкание полуокружности R = 3 отрезком NM по оси Ox (на NM: y = 0, работа равна 0).',
+          svg: svgWrap('0 0 320 175', `
+            ${axes2D(160, 142, 320, 175, 'x', 'y', 't24')}
+            <path d="M 238 142 A 78 78 0 0 0 82 142 Z" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="82" y1="142" x2="238" y2="142" stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ac-t24)"/>
+            <path d="M 206 78 L 184 68" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ac-t24)"/>
+            <text x="234" y="159" fill="var(--ink)">M(3,0)</text>
+            <text x="52" y="159" fill="var(--ink)">N(−3,0)</text>
+            <text x="148" y="112" fill="var(--accent)" font-style="italic">D</text>
+          `, 't24')
+        },
+        t2_5: {
+          caption: 'Пересечение цилиндра x² + y² = 4 плоскостью x − 3y − 2z = 1.',
+          svg: svgWrap('0 0 320 185', `
+            ${axes3D(148, 135, 't25')}
+            <ellipse cx="148" cy="135" rx="52" ry="16" fill="var(--svg-fill)" stroke="var(--muted)" stroke-dasharray="3 3"/>
+            <ellipse cx="148" cy="72" rx="56" ry="18" transform="rotate(15 148 72)" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="148" y1="72" x2="128" y2="24" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t25)"/>
+            <text x="136" y="28" fill="var(--warn)" font-weight="600">n</text>
+            <text x="206" y="140" fill="var(--muted)">R = 2</text>
+          `, 't25')
+        },
+        t2_6: {
+          caption: 'Потенциальное поле (Py = Qx = −2): работа от M(−4,0) до N(0,2) не зависит от пути.',
+          svg: svgWrap('0 0 300 170', `
+            ${axes2D(196, 132, 300, 170, 'x', 'y', 't26')}
+            <line x1="56" y1="132" x2="196" y2="56" stroke="var(--accent)" stroke-width="2.2" marker-end="url(#ac-t26)"/>
+            <polyline points="56,132 196,132 196,56" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>
+            <text x="34" y="149" fill="var(--ink)">M(−4, 0)</text>
+            <text x="204" y="60" fill="var(--ink)">N(0, 2)</text>
+            <text x="68" y="56" fill="var(--accent)">A = U(N) − U(M)</text>
+          `, 't26')
+        },
+        t2_7: {
+          caption: 'Верхний полуэллипс x²/9 + y²/4 = 1 от M(3, 0) до N(−3, 0).',
+          svg: svgWrap('0 0 320 170', `
+            ${axes2D(160, 138, 320, 170, 'x', 'y', 't27')}
+            <path d="M 252 138 A 92 62 0 0 0 68 138" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2.2"/>
+            <line x1="68" y1="138" x2="252" y2="138" stroke="var(--muted)" stroke-dasharray="4 3"/>
+            <path d="M 200 84 L 180 78" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ac-t27)"/>
+            <text x="246" y="155" fill="var(--ink)">M(3,0)</text>
+            <text x="40" y="155" fill="var(--ink)">N(−3,0)</text>
+          `, 't27')
+        },
+
+        // Topic 3 (11 diagrams)
+        t3_1: {
+          caption: 'Две симметричные части сферы x² + y² + z² = a² внутри цилиндра x² + z² = b² (y > 0 и y < 0).',
+          svg: svgWrap('0 0 320 185', `
+            ${axes3D(150, 98, 't31')}
+            <circle cx="150" cy="98" r="64" fill="none" stroke="var(--muted)" stroke-width="1.3"/>
+            <ellipse cx="192" cy="98" rx="14" ry="36" fill="var(--svg-warn-fill)" stroke="var(--warn)" stroke-width="1.8"/>
+            <ellipse cx="108" cy="98" rx="14" ry="36" fill="var(--svg-warn-fill)" stroke="var(--warn)" stroke-width="1.8"/>
+            <text x="210" y="76" fill="var(--warn)" font-weight="600">y &gt; 0</text>
+            <text x="58" y="76" fill="var(--warn)" font-weight="600">y &lt; 0</text>
+          `, 't31')
+        },
+        t3_2: {
+          caption: 'Боковая поверхность цилиндра (x − 1)² + y² = 1, вырезанная конусом |z| ≤ √(2x).',
+          svg: svgWrap('0 0 320 185', `
+            ${axes2D(48, 95, 320, 185, 'x', 'z', 't32')}
+            <path d="M 48 95 Q 124 36 228 32 L 228 158 Q 124 154 48 95 Z" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="234" y="100" fill="var(--ink)">x = 2</text>
+            <text x="120" y="30" fill="var(--ink)">z = +√(2x)</text>
+            <text x="120" y="172" fill="var(--ink)">z = −√(2x)</text>
+          `, 't32')
+        },
+        t3_3: {
+          caption: 'Проекция параболоида x = y² + z² на Oyz: третья четверть круга радиуса √2.',
+          svg: svgWrap('0 0 280 180', `
+            ${axes2D(160, 78, 280, 180, 'y', 'z', 't33')}
+            <path d="M 160 78 L 92 78 A 68 68 0 0 0 160 146 Z" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="102" y="118" fill="var(--accent)">φ ∈ [π; 3π/2]</text>
+            <text x="72" y="72" fill="var(--ink)">−√2</text>
+          `, 't33')
+        },
+        t3_4: {
+          caption: 'Проекция Dxy: сектор единичного круга при 0 ≤ φ ≤ π/4.',
+          svg: svgWrap('0 0 280 175', `
+            ${axes2D(58, 145, 280, 175, 'x', 'y', 't34')}
+            <path d="M 58 145 L 172 145 A 114 114 0 0 0 139 64 Z" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="148" y="60" fill="var(--ink)">y = x (φ = π/4)</text>
+            <text x="169" y="162" fill="var(--ink)">1</text>
+          `, 't34')
+        },
+        t3_5: {
+          caption: 'Чаша параболоида z = (x² + y²)/2 при z ≤ 1 (радиус верхнего сечения r = √2).',
+          svg: svgWrap('0 0 300 175', `
+            ${axes3D(142, 140, 't35')}
+            <path d="M 90 58 Q 142 195 194 58" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <ellipse cx="142" cy="58" rx="52" ry="14" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="200" y="62" fill="var(--ink)">z = 1 (r = √2)</text>
+          `, 't35')
+        },
+        t3_6: {
+          caption: 'Единичная сфера x² + y² + z² = 1: на поверхности подынтегральная функция равна 1.',
+          svg: svgWrap('0 0 260 170', `
+            ${axes3D(122, 92, 't36')}
+            <circle cx="122" cy="92" r="54" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="1.8"/>
+            <ellipse cx="122" cy="92" rx="54" ry="15" fill="none" stroke="var(--accent)" stroke-dasharray="4 3"/>
+            <text x="176" y="68" fill="var(--ink)">R = 1</text>
+          `, 't36')
+        },
+        t3_7: {
+          caption: 'Часть плоскости x + y + z = 1 в первом октанте и треугольник проекции.',
+          svg: svgWrap('0 0 300 180', `
+            ${axes3D(138, 120, 't37')}
+            <polygon points="88,162 212,120 138,48" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="76" y="172" fill="var(--ink)">1</text>
+            <text x="210" y="135" fill="var(--ink)">1</text>
+            <text x="124" y="48" fill="var(--ink)">1</text>
+          `, 't37')
+        },
+        t3_8: {
+          caption: 'Полусфера x = √(4 − y² − z²) радиуса R = 2 (x ≥ 0).',
+          svg: svgWrap('0 0 280 175', `
+            ${axes2D(72, 94, 280, 175, 'x', 'z', 't38')}
+            <path d="M 72 32 A 62 62 0 0 1 72 156 Z" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="140" y="98" fill="var(--ink)">R = 2</text>
+          `, 't38')
+        },
+        t3_9: {
+          caption: 'Область проекции D: сдвинутый круг (x − 1)² + y² ≤ 1 радиуса R = 1.',
+          svg: svgWrap('0 0 290 175', `
+            ${axes2D(58, 92, 290, 175, 'x', 'y', 't39')}
+            <circle cx="120" cy="92" r="62" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <circle cx="120" cy="92" r="2.8" fill="var(--ink)"/>
+            <text x="116" y="108" fill="var(--ink)">(1, 0)</text>
+            <text x="188" y="108" fill="var(--ink)">2</text>
+          `, 't39')
+        },
+        t3_10: {
+          caption: 'Проекция плоскости 2x + 2y + z = 8a на круг x² + y² ≤ R².',
+          svg: svgWrap('0 0 280 170', `
+            ${axes2D(140, 88, 280, 170, 'x', 'y', 't310')}
+            <circle cx="140" cy="88" r="56" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="116" y="92" fill="var(--accent)">S = πR²</text>
+          `, 't310')
+        },
+        t3_11: {
+          caption: 'Конус x² + y² = z² при z ∈ [0; 1], элемент площади dS = √2 dx dy.',
+          svg: svgWrap('0 0 280 175', `
+            ${axes3D(132, 142, 't311')}
+            <polygon points="132,142 86,58 178,58" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <ellipse cx="132" cy="58" rx="46" ry="12" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="1.6"/>
+            <text x="184" y="62" fill="var(--ink)">z = 1</text>
+          `, 't311')
+        },
+
+        // Topic 4 (8 diagrams)
+        t4_1: {
+          caption: 'Сечение плоскости 2z − x = 2: верхняя нормаль n = (−1/2, 0, 1) имеет отрицательную x-компоненту.',
+          svg: svgWrap('0 0 300 175', `
+            ${axes2D(206, 138, 300, 175, 'x', 'z', 't41')}
+            <line x1="70" y1="138" x2="206" y2="58" stroke="var(--accent)" stroke-width="2.4"/>
+            <line x1="138" y1="98" x2="110" y2="50" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t41)"/>
+            <text x="48" y="48" fill="var(--warn)" font-weight="600">n = (−½, 0, 1)</text>
+            <text x="58" y="155" fill="var(--ink)">−2</text>
+            <text x="214" y="62" fill="var(--ink)">1</text>
+          `, 't41')
+        },
+        t4_2: {
+          caption: 'Эллиптический параболоид z = 3x² + 2y² + 1 внутри x² + y² = 4, нормаль направлена вверх.',
+          svg: svgWrap('0 0 300 180', `
+            ${axes3D(142, 140, 't42')}
+            <path d="M 86 58 Q 142 182 198 58" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <ellipse cx="142" cy="58" rx="56" ry="14" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="1.6"/>
+            <line x1="142" y1="108" x2="142" y2="42" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t42)"/>
+            <text x="150" y="46" fill="var(--warn)" font-weight="600">n (nz &gt; 0)</text>
+          `, 't42')
+        },
+        t4_3: {
+          caption: 'Купол параболоида z = 2 − x² − y² над плоскостью z = 1.',
+          svg: svgWrap('0 0 300 180', `
+            ${axes3D(142, 140, 't43')}
+            <path d="M 90 98 Q 142 16 194 98" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <ellipse cx="142" cy="98" rx="52" ry="13" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="1.5"/>
+            <line x1="166" y1="70" x2="196" y2="38" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t43)"/>
+            <text x="198" y="38" fill="var(--warn)" font-weight="600">n</text>
+            <text x="200" y="102" fill="var(--ink)">z = 1</text>
+          `, 't43')
+        },
+        t4_4: {
+          caption: 'Цилиндрическая поверхность z = a² − x² в первом октанте и внешняя нормаль n = (2x, 0, 1).',
+          svg: svgWrap('0 0 300 180', `
+            ${axes3D(115, 130, 't44')}
+            <path d="M 115 58 Q 115 114 68 160 L 162 160 Q 208 114 208 58 Z" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="150" y1="102" x2="180" y2="56" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t44)"/>
+            <text x="184" y="54" fill="var(--warn)" font-weight="600">n = (2x, 0, 1)</text>
+          `, 't44')
+        },
+        t4_5: {
+          caption: 'Внешняя нормаль к чаше z = x² + y² направлена вниз (nz < 0), а к крышке z = 4 — вверх.',
+          svg: svgWrap('0 0 320 185', `
+            ${axes3D(148, 136, 't45')}
+            <path d="M 90 58 Q 148 192 206 58" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <ellipse cx="148" cy="58" rx="58" ry="14" fill="var(--svg-fill)" stroke="var(--muted)" stroke-width="1.5"/>
+            <line x1="148" y1="58" x2="148" y2="20" stroke="var(--accent)" stroke-width="1.8" marker-end="url(#ac-t45)"/>
+            <line x1="180" y1="104" x2="212" y2="134" stroke="var(--warn)" stroke-width="2.2" marker-end="url(#aw-t45)"/>
+            <text x="156" y="26" fill="var(--accent)">n крышки</text>
+            <text x="208" y="148" fill="var(--warn)" font-weight="600">n внешн. (nz &lt; 0)</text>
+          `, 't45')
+        },
+        t4_6: {
+          caption: 'Пирамида, отсечённая плоскостью x + 2y + 2z = 1 в первом октанте.',
+          svg: svgWrap('0 0 300 180', `
+            ${axes3D(138, 120, 't46')}
+            <polygon points="88,162 198,120 138,64" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <line x1="140" y1="108" x2="170" y2="64" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t46)"/>
+            <text x="174" y="62" fill="var(--warn)" font-weight="600">n</text>
+            <text x="76" y="172" fill="var(--ink)">1</text>
+            <text x="200" y="134" fill="var(--ink)">1/2</text>
+            <text x="118" y="64" fill="var(--ink)">1/2</text>
+          `, 't46')
+        },
+        t4_7: {
+          caption: 'Проекция треугольника плоскости y − x − z = 1 в октанте x ≤ 0, y ≥ 0, z ≤ 0; верхняя нормаль n = (1, −1, 1).',
+          svg: svgWrap('0 0 300 175', `
+            ${axes2D(185, 138, 300, 175, 'x', 'y', 't47')}
+            <polygon points="185,138 92,138 185,45" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <text x="82" y="155" fill="var(--ink)">−1</text>
+            <text x="192" y="48" fill="var(--ink)">1</text>
+            <text x="122" y="118" fill="var(--accent)" font-style="italic">Dxy</text>
+            <text x="18" y="36" fill="var(--warn)" font-weight="600">n = (1, −1, 1), cos β &lt; 0</text>
+          `, 't47')
+        },
+        t4_8: {
+          caption: 'Купол параболоида z = 4 − x² − y² над плоскостью z = 0.',
+          svg: svgWrap('0 0 300 180', `
+            ${axes3D(142, 142, 't48')}
+            <path d="M 86 142 Q 142 22 198 142" fill="var(--svg-fill)" stroke="var(--accent)" stroke-width="2"/>
+            <ellipse cx="142" cy="142" rx="56" ry="14" fill="none" stroke="var(--muted)" stroke-dasharray="4 3"/>
+            <line x1="174" y1="92" x2="204" y2="60" stroke="var(--warn)" stroke-width="2" marker-end="url(#aw-t48)"/>
+            <text x="206" y="58" fill="var(--warn)" font-weight="600">n внешн.</text>
+          `, 't48')
+        }
+      };
+
+      function diagramHTML(key) {
+        const d = DIAGRAMS[key];
+        if (!d) return '';
+        return `<figure class="diagram-figure">${d.svg}<figcaption>${d.caption}</figcaption></figure>`;
+      }
+
+      // ==================== DATABASE: TOPICS, 12 VARIANTS, 41 TASKS ====================
+      const TOPICS = {
+        T1: { id: 'T1', short: 'КИ-1', name: 'Криволинейный интеграл 1-го рода' },
+        T2: { id: 'T2', short: 'КИ-2', name: 'КИ-2, работа и циркуляция' },
+        T3: { id: 'T3', short: 'ПИ-1', name: 'Поверхностный интеграл 1-го рода' },
+        T4: { id: 'T4', short: 'ПИ-2', name: 'ПИ-2 и поток векторного поля' },
+        T5: { id: 'T5', short: 'Ряды', name: 'Числовые ряды' }
+      };
+
+      const VARIANTS = [
+        { num: 2,  tasks: ['t1_1', 't2_1', 't3_1', 't4_1', 't5_1'] },
+        { num: 5,  tasks: ['t1_2', 't2_2', 't3_2', 't4_2', 't5_2'] },
+        { num: 7,  tasks: ['t1_3', 't2_3', 't3_3', 't4_3', 't5_3'] },
+        { num: 10, tasks: ['t1_4', 't2_4', 't3_4', 't4_4', 't5_4'] },
+        { num: 11, tasks: ['t1_5', 't2_5', 't3_5', 't4_5', 't5_5'] },
+        { num: 13, tasks: ['t1_6', 't2_3', 't3_6', 't4_6', 't5_3'] },
+        { num: 15, tasks: ['t1_5', 't2_6', 't3_7', 't4_5', 't5_4'] },
+        { num: 16, tasks: ['t1_4', 't2_2', 't3_8', 't4_7', 't5_6'] },
+        { num: 17, tasks: ['t1_5', 't2_7', 't3_9', 't4_2', 't5_3'] },
+        { num: 18, tasks: ['t1_6', 't2_7', 't3_10', 't4_7', 't5_7'] },
+        { num: 19, tasks: ['t1_7', 't2_1', 't3_11', 't4_8', 't5_1'] },
+        { num: 20, tasks: ['t1_8', 't2_2', 't3_5', 't4_2', 't5_4'] }
+      ];
+
+      const TASKS = {
+        // --- TOPIC 1: КИ-1 (8) ---
+        t1_1: {
+          id: 't1_1', topic: 'T1',
+          statement: r`Вычислить криволинейный интеграл первого рода $\int_C \frac{1}{\sqrt{x^2+y^2+4}}\,ds$, где $C$ — отрезок прямой, соединяющей точки $B(0,0)$ и $C(1,2)$.`,
+          steps: [
+            r`Задай отрезок $BC$ параметрически или явно: $x = t,\; y = 2t$ при $t \in [0; 1]$ (или $y = 2x,\; x \in [0; 1]$).`,
+            r`Найди дифференциал дуги: $ds = \sqrt{(x')^2+(y')^2}\,dt = \sqrt{1^2+2^2}\,dt = \sqrt{5}\,dt$.`,
+            r`Подставь в интеграл: $\int_0^1 \frac{\sqrt{5}\,dt}{\sqrt{5t^2+4}} = \int_0^1 \frac{d(\sqrt{5}t)}{\sqrt{(\sqrt{5}t)^2 + 2^2}}$.`,
+            r`Примени табличный интеграл $\int \frac{du}{\sqrt{u^2+a^2}} = \ln\left|u + \sqrt{u^2+a^2}\right|$ при $u = \sqrt{5}t,\; a = 2$.`
+          ],
+          solution: r`<p>Отрезок $BC$ задаётся уравнением $x = t,\; y = 2t,\; t \in [0; 1]$. Дифференциал дуги: $ds = \sqrt{1+4}\,dt = \sqrt{5}\,dt$.</p>
+$$\int_C \frac{ds}{\sqrt{x^2+y^2+4}} = \int_0^1 \frac{\sqrt{5}\,dt}{\sqrt{5t^2+4}} = \int_0^1 \frac{d(\sqrt{5}t)}{\sqrt{(\sqrt{5}t)^2 + 2^2}} = \left.\ln\left(\sqrt{5}t + \sqrt{5t^2+4}\right)\right|_0^1 = \ln\frac{3+\sqrt{5}}{2}.$$`,
+          note: r`Внесение $\sqrt{5}$ под знак дифференциала сразу приводит интеграл к табличному «длинному логарифму» без громоздких тригонометрических замен.`,
+          answer: r`$\ln\frac{3+\sqrt{5}}{2}$`
+        },
+        t1_2: {
+          id: 't1_2', topic: 'T1',
+          statement: r`Найти момент инерции относительно оси $Ox$ однородной ломаной $ABC$ плотности $\rho$, если $A(1,1)$, $B(2,3)$, $C(4,-1)$.`,
+          steps: [
+            r`В 2D момент инерции относительно оси $Ox$: $J_x = \rho\int_{ABC} y^2\,ds = \rho\left(\int_{AB} y^2\,ds + \int_{BC} y^2\,ds\right)$.`,
+            r`Для $AB$: $x = 1+t,\; y = 1+2t,\; t \in [0; 1]$, $ds = |AB|\,dt = \sqrt{5}\,dt$.`,
+            r`Для $BC$: $x = 2+2t,\; y = 3-4t,\; t \in [0; 1]$, $ds = |BC|\,dt = 2\sqrt{5}\,dt$.`,
+            r`Вычисли оба интеграла ($\frac{13\sqrt{5}}{3}$ и $\frac{14\sqrt{5}}{3}$), сложи и умножь на $\rho$.`
+          ],
+          solution: r`<p>По свойству аддитивности $J_x = \rho(I_{AB} + I_{BC})$.</p>
+<p><strong>Отрезок $AB$:</strong> $x=1+t,\; y=1+2t,\; t\in[0;1],\; ds=\sqrt{5}\,dt$:</p>
+$$I_{AB} = \sqrt{5}\int_0^1 (1+2t)^2\,dt = \sqrt{5}\left.\frac{(1+2t)^3}{6}\right|_0^1 = \frac{13\sqrt{5}}{3}.$$
+<p><strong>Отрезок $BC$:</strong> $x=2+2t,\; y=3-4t,\; t\in[0;1],\; ds=2\sqrt{5}\,dt$:</p>
+$$I_{BC} = 2\sqrt{5}\int_0^1 (3-4t)^2\,dt = 2\sqrt{5}\left.\frac{(3-4t)^3}{-12}\right|_0^1 = \frac{14\sqrt{5}}{3}.$$
+<p>Итого: $J_x = \rho\left(\frac{13\sqrt{5}}{3} + \frac{14\sqrt{5}}{3}\right) = 9\sqrt{5}\,\rho$.</p>`,
+          note: r`Параметризация отрезка на $[0;1]$ делает $ds = |AB|\,dt$ константой и унифицирует пределы интегрирования.`,
+          answer: r`$9\sqrt{5}\,\rho$`
+        },
+        t1_3: {
+          id: 't1_3', topic: 'T1',
+          statement: r`Найти абсциссу центра тяжести однородной кривой $\gamma:\; y = \frac{a}{2}\left(e^{x/a}+e^{-x/a}\right)$, $x \in [0; a]$ ($a > 0$).`,
+          steps: [
+            r`Запиши кривую через гиперболический косинус: $y = a\operatorname{ch}\frac{x}{a}$. Для однородной кривой $x_c = \frac{\int_\gamma x\,ds}{\int_\gamma ds}$.`,
+            r`Найди $ds$: $y' = \operatorname{sh}\frac{x}{a} \implies ds = \sqrt{1+\operatorname{sh}^2\frac{x}{a}}\,dx = \operatorname{ch}\frac{x}{a}\,dx$.`,
+            r`Вычисли длину $L = \int_0^a \operatorname{ch}\frac{x}{a}\,dx = a\operatorname{sh} 1 = \frac{a(e - e^{-1})}{2}$.`,
+            r`Найди $M_y = \int_0^a x\operatorname{ch}\frac{x}{a}\,dx$ по частям ($u=x,\; dv=\operatorname{ch}\frac{x}{a}\,dx$), получи $a^2(1-e^{-1})$ и раздели на $L$.`
+          ],
+          solution: r`<p>Поскольку $y = a\operatorname{ch}\frac{x}{a}$, имеем $y' = \operatorname{sh}\frac{x}{a}$ и $ds = \operatorname{ch}\frac{x}{a}\,dx$.</p>
+$$L = \int_0^a \operatorname{ch}\frac{x}{a}\,dx = a\operatorname{sh} 1 = \frac{a(e - e^{-1})}{2}.$$
+<p>Интегрируя по частям ($u=x,\; dv=\operatorname{ch}\frac{x}{a}\,dx$):</p>
+$$M_y = \int_0^a x\operatorname{ch}\frac{x}{a}\,dx = \left.ax\operatorname{sh}\frac{x}{a}\right|_0^a - \left.a^2\operatorname{ch}\frac{x}{a}\right|_0^a = a^2(\operatorname{sh} 1 - \operatorname{ch} 1 + 1) = a^2(1 - e^{-1}).$$
+$$x_c = \frac{M_y}{L} = \frac{a^2(1-e^{-1})}{\frac{a}{2}(e-e^{-1})} = \frac{2a(e-1)}{e^2-1} = \frac{2a}{e+1}.$$`,
+          note: r`Переход к $\operatorname{ch}$ и $\operatorname{sh}$ мгновенно снимает квадратный корень в $ds$ благодаря тождеству $1+\operatorname{sh}^2 u = \operatorname{ch}^2 u$.`,
+          answer: r`$\frac{2a}{e+1}$`
+        },
+        t1_4: {
+          id: 't1_4', topic: 'T1',
+          statement: r`Вычислить криволинейный интеграл первого рода $\int_C (x+y)\,ds$, где $C$ — контур треугольника $\triangle ABC$ с вершинами $A(1,0)$, $B(0,1)$, $C(0,0)$.`,
+          steps: [
+            r`Разбей контур на три стороны: $I = I_{CA} + I_{CB} + I_{AB}$.`,
+            r`Вдоль $CA$ ($y=0,\; x\in[0;1],\; ds=dx$) получи $\frac{1}{2}$; вдоль $CB$ ($x=0,\; y\in[0;1],\; ds=dy$) также $\frac{1}{2}$.`,
+            r`Вдоль гипотенузы $AB$ выполнено $x+y=1$, поэтому $I_{AB} = \int_{AB} 1\,ds = |AB| = \sqrt{2}$.`
+          ],
+          solution: r`<p>Разбиваем интеграл на сумму по сторонам треугольника:</p>
+<ul>
+  <li>$CA$: $y=0,\; x\in[0;1],\; ds=dx \implies I_{CA} = \int_0^1 x\,dx = \frac{1}{2}$.</li>
+  <li>$CB$: $x=0,\; y\in[0;1],\; ds=dy \implies I_{CB} = \int_0^1 y\,dy = \frac{1}{2}$.</li>
+  <li>$AB$: на отрезке $x+y=1$, поэтому $I_{AB} = \int_{AB} 1\,ds = |AB| = \sqrt{2}$.</li>
+</ul>
+<p>Складывая, получаем $I = \frac{1}{2} + \frac{1}{2} + \sqrt{2} = 1 + \sqrt{2}$.</p>`,
+          note: r`Подстановка уравнения прямой $x+y=1$ непосредственно в подынтегральное выражение избавляет от параметризации гипотенузы.`,
+          answer: r`$1 + \sqrt{2}$`
+        },
+        t1_5: {
+          id: 't1_5', topic: 'T1',
+          statement: r`Найти массу дуги конической винтовой линии $x = e^t\cos t$, $y = e^t\sin t$, $z = e^t$, если плотность $\mu$ в каждой её точке выражается формулой $\mu = e^t$, $t \in [0; 2\pi]$.`,
+          steps: [
+            r`Вычисли производные: $x' = e^t(\cos t - \sin t)$, $y' = e^t(\sin t + \cos t)$, $z' = e^t$.`,
+            r`Найди $ds = \sqrt{(x')^2+(y')^2+(z')^2}\,dt = \sqrt{3e^{2t}}\,dt = \sqrt{3}\,e^t\,dt$.`,
+            r`Вычисли $m = \int_0^{2\pi} e^t \cdot \sqrt{3}\,e^t\,dt = \sqrt{3}\int_0^{2\pi} e^{2t}\,dt$.`
+          ],
+          solution: r`<p>Находим производные: $x' = e^t(\cos t - \sin t)$, $y' = e^t(\sin t + \cos t)$, $z' = e^t$. Тогда:</p>
+$$(x')^2 + (y')^2 + (z')^2 = e^{2t}\big((\cos t - \sin t)^2 + (\sin t + \cos t)^2 + 1\big) = 3e^{2t} \implies ds = \sqrt{3}\,e^t\,dt.$$
+$$m = \int_0^{2\pi} e^t \cdot \sqrt{3}\,e^t\,dt = \left.\frac{\sqrt{3}}{2}e^{2t}\right|_0^{2\pi} = \frac{\sqrt{3}}{2}\left(e^{4\pi} - 1\right).$$`,
+          answer: r`$\frac{\sqrt{3}}{2}\left(e^{4\pi} - 1\right)$`
+        },
+        t1_6: {
+          id: 't1_6', topic: 'T1',
+          statement: r`Вычислить криволинейный интеграл первого рода $\int_C \sqrt{x^2+y^2}\,ds$, где $C$ задана параметрически: $x = a(\cos t + t\sin t)$, $y = a(\sin t - t\cos t)$, $t \in [0; 2\pi]$ ($a > 0$).`,
+          steps: [
+            r`Упрости $x^2+y^2$: удвоенные произведения сокращаются, остаётся $x^2+y^2 = a^2(1+t^2)$, откуда $\sqrt{x^2+y^2} = a\sqrt{1+t^2}$.`,
+            r`Найди производные: $x' = at\cos t$, $y' = at\sin t$.`,
+            r`Вычисли $ds = \sqrt{(x')^2+(y')^2}\,dt = at\,dt$ (при $t \ge 0$).`,
+            r`Подставь и проинтегрируй $a^2\int_0^{2\pi} t\sqrt{1+t^2}\,dt$ заменой $u = 1+t^2$.`
+          ],
+          solution: r`<p>Вычисляем подкоренное выражение:</p>
+$$x^2+y^2 = a^2\big((\cos t + t\sin t)^2 + (\sin t - t\cos t)^2\big) = a^2(1+t^2) \implies \sqrt{x^2+y^2} = a\sqrt{1+t^2}.$$
+<p>Производные: $x' = at\cos t,\; y' = at\sin t \implies ds = at\,dt$. Заменой $u = 1+t^2$ ($du = 2t\,dt$):</p>
+$$I = a^2\int_0^{2\pi} t\sqrt{1+t^2}\,dt = \frac{a^2}{2}\int_1^{1+4\pi^2} u^{1/2}\,du = \frac{a^2}{3}\left((1+4\pi^2)^{3/2} - 1\right).$$`,
+          answer: r`$\frac{a^2}{3}\left((1+4\pi^2)^{3/2} - 1\right)$`
+        },
+        t1_7: {
+          id: 't1_7', topic: 'T1',
+          statement: r`Найти массу дуги параболы $y = x^2$ от точки $A(0,0)$ до точки $B(2,4)$, если плотность $\mu(x,y) = kx$.`,
+          steps: [
+            r`Найди $ds$ для $y = x^2$: $y' = 2x \implies ds = \sqrt{1+4x^2}\,dx$, $x \in [0; 2]$.`,
+            r`Запиши интеграл массы: $m = k\int_0^2 x\sqrt{1+4x^2}\,dx$.`,
+            r`Сделай замену $u = 1+4x^2$ ($x\,dx = \frac{du}{8}$, пределы $u \in [1; 17]$).`
+          ],
+          solution: r`<p>Для $y = x^2$ имеем $ds = \sqrt{1+4x^2}\,dx$. Заменой $u = 1+4x^2$ ($du = 8x\,dx,\; u\in[1; 17]$):</p>
+$$m = k\int_0^2 x\sqrt{1+4x^2}\,dx = \frac{k}{8}\int_1^{17} u^{1/2}\,du = \frac{k}{12}\left(17\sqrt{17} - 1\right).$$`,
+          answer: r`$\frac{k}{12}\left(17\sqrt{17} - 1\right)$`
+        },
+        t1_8: {
+          id: 't1_8', topic: 'T1',
+          statement: r`Найти момент инерции $J_x$ дуги винтовой линии $x = \cos t$, $y = \sin t$, $z = 9t$, $0 \le t \le \frac{\pi}{2}$, $\mu(x,y,z) = 1$.`,
+          steps: [
+            r`В трёхмерном пространстве квадрат расстояния до оси $Ox$ равен $y^2 + z^2$, поэтому $J_x = \int_C (y^2+z^2)\mu\,ds$.`,
+            r`Найди $ds = \sqrt{(-\sin t)^2 + \cos^2 t + 9^2}\,dt = \sqrt{82}\,dt$.`,
+            r`Подставь $y = \sin t,\; z = 9t$: $J_x = \sqrt{82}\int_0^{\pi/2}(\sin^2 t + 81t^2)\,dt$.`,
+            r`Используй $\int_0^{\pi/2}\sin^2 t\,dt = \frac{\pi}{4}$ и $\int_0^{\pi/2} 81t^2\,dt = \frac{27\pi^3}{8}$.`
+          ],
+          solution: r`<p>В пространстве $J_x = \int_C (y^2+z^2)\mu\,ds$. Находим $ds = \sqrt{\sin^2 t + \cos^2 t + 81}\,dt = \sqrt{82}\,dt$.</p>
+$$J_x = \sqrt{82}\int_0^{\pi/2}\left(\sin^2 t + 81t^2\right)dt = \sqrt{82}\left(\frac{\pi}{4} + \left.27t^3\right|_0^{\pi/2}\right) = \frac{\pi\sqrt{82}}{8}\left(2 + 27\pi^2\right).$$`,
+          answer: r`$\frac{\pi\sqrt{82}}{8}\left(2 + 27\pi^2\right)$`
+        },
+
+        // --- TOPIC 2: КИ-2 (7) ---
+        t2_1: {
+          id: 't2_1', topic: 'T2',
+          statement: r`Найти циркуляцию векторного поля $\vec{a} = (y-z)\vec{i} + (z-x)\vec{j} + (x-y)\vec{k}$ вдоль контура $\Gamma:\; \begin{cases} x = \cos t, \\ y = \sin t, \\ z = 2(1-\cos t) \end{cases}$ (в направлении возрастания параметра $t$).`,
+          steps: [
+            r`Контур $\Gamma$ лежит на плоскости $z = 2 - 2x$ и проектируется на $Oxy$ в окружность $x^2+y^2=1$. Примени формулу Стокса.`,
+            r`Вычисли ротор: $\operatorname{rot}\vec{a} = (-2,\; -2,\; -2)$.`,
+            r`При росте $t$ проекция на $Oxy$ обходится против часовой стрелки $\implies$ берём верхнюю нормаль плоскости $z = 2 - 2x$: $\vec{N} = (-z'_x, -z'_y, 1) = (2, 0, 1)$.`,
+            r`Вычисли поток ротора: $\iint_{x^2+y^2\le 1} \operatorname{rot}\vec{a}\cdot\vec{N}\,dx\,dy = -6 \cdot \pi$.`
+          ],
+          solution: r`<p>Натянем на $\Gamma$ часть плоскости $S:\; z = 2 - 2x$ над кругом $D:\; x^2+y^2\le 1$. Находим ротор:</p>
+$$\operatorname{rot}\vec{a} = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ \partial_x & \partial_y & \partial_z \\ y-z & z-x & x-y \end{vmatrix} = (-2,\; -2,\; -2).$$
+<p>Возрастанию $t$ отвечает обход против часовой стрелки в $Oxy$, следовательно, по правилу правого винта берём верхнюю нормаль $\vec{N} = (-z'_x, -z'_y, 1) = (2, 0, 1)$. По формуле Стокса:</p>
+$$C = \iint_{x^2+y^2\le 1} \big((-2)\cdot 2 + (-2)\cdot 0 + (-2)\cdot 1\big)\,dx\,dy = -6\iint_{D} dx\,dy = -6\pi.$$`,
+          note: r`Формула Стокса сводит задачу к умножению константы $-6$ на площадь единичного круга, избегая громоздкого тригонометрического интеграла.`,
+          answer: r`$-6\pi$`
+        },
+        t2_2: {
+          id: 't2_2', topic: 'T2',
+          statement: r`Вычислить $\oint_C (x^2 - y^2)\,dx$, где $C$ — контур, образованный дугой параболы $y = x^2$, отрезком прямой $x = 2$ и отрезком оси $Ox$. Обход контура по часовой стрелке.`,
+          steps: [
+            r`Контур $C$ замкнут на плоскости — применяем формулу Грина ($P = x^2 - y^2$, $Q = 0$).`,
+            r`Обход идёт по часовой стрелке (отрицательная ориентация), поэтому ставим знак минус: $I = -\iint_D (Q'_x - P'_y)\,dx\,dy$.`,
+            r`Вычисли $Q'_x - P'_y = 0 - (-2y) = 2y$, значит $I = -\iint_D 2y\,dx\,dy$.`,
+            r`Проинтегрируй по области $D = \{0 \le x \le 2,\; 0 \le y \le x^2\}$.`
+          ],
+          solution: r`<p>По формуле Грина с учётом обхода по часовой стрелке ($P = x^2-y^2,\; Q = 0$):</p>
+$$\oint_{C^-} (x^2-y^2)\,dx = -\iint_D (0 - (-2y))\,dx\,dy = -\int_0^2 dx \int_0^{x^2} 2y\,dy = -\int_0^2 x^4\,dx = -\frac{32}{5}.$$`,
+          note: r`Формула Грина заменяет вычисление трёх отдельных интегралов по сторонам контура одним простым повторным интегралом.`,
+          answer: r`$-\frac{32}{5}$ (или $-6{,}4$)`
+        },
+        t2_3: {
+          id: 't2_3', topic: 'T2',
+          statement: r`Найти работу вектора $\vec{a} = (x+y)\vec{i} + (y-x)\vec{j}$ вдоль дуги эллипса $x^2 + \frac{y^2}{9} = 1$ ($x \ge 0,\; y \ge 0$) от точки $M(1,0)$ до точки $N(0,3)$.`,
+          steps: [
+            r`Выдели полный дифференциал: $(x+y)\,dx + (y-x)\,dy = d\left(\frac{x^2+y^2}{2}\right) + (y\,dx - x\,dy)$.`,
+            r`Потенциальная часть зависит только от концов: $\left.\frac{x^2+y^2}{2}\right|_{(1,0)}^{(0,3)} = \frac{9}{2} - \frac{1}{2} = 4$.`,
+            r`Параметризуй дугу: $x = \cos t,\; y = 3\sin t,\; t \in \left[0; \frac{\pi}{2}\right]$.`,
+            r`Подставь в остаток: $y\,dx - x\,dy = -3(\sin^2 t + \cos^2 t)\,dt = -3\,dt$, проинтегрируй и сложи с $4$.`
+          ],
+          solution: r`<p>Разделим интеграл на потенциальную часть и остаток:</p>
+$$A = \int_M^N d\left(\frac{x^2+y^2}{2}\right) + \int_L (y\,dx - x\,dy) = \left(\frac{9}{2} - \frac{1}{2}\right) + \int_0^{\pi/2} (-3)\,dt = 4 - \frac{3\pi}{2}.$$`,
+          note: r`Отделение полного дифференциала сокращает подынтегральное выражение до константы $-3$.`,
+          answer: r`$4 - \frac{3\pi}{2}$`
+        },
+        t2_4: {
+          id: 't2_4', topic: 'T2',
+          statement: r`Найти работу вектора $\vec{a} = (2xy - y)\vec{i} + (x^2 + x)\vec{j}$ вдоль полуокружности $x^2 + y^2 = 9$ ($y \ge 0$) от точки $M(3,0)$ до точки $N(-3,0)$.`,
+          steps: [
+            r`Вычисли $Q'_x - P'_y = (2x+1) - (2x-1) = 2$ — константа. Замкни контур отрезком $NM$ по оси $Ox$.`,
+            r`Контур $C = L \cup NM$ ориентирован положительно. По формуле Грина $\oint_C = \iint_D 2\,dx\,dy = 2 \cdot \frac{\pi \cdot 3^2}{2} = 9\pi$.`,
+            r`На замыкающем отрезке $NM$ имеем $y = 0,\; dy = 0 \implies \int_{NM} = 0$, откуда $A = \oint_C = 9\pi$.`
+          ],
+          solution: r`<p>Так как $Q'_x - P'_y = (2x+1) - (2x-1) = 2$, дополним дугу $L$ отрезком $NM$ оси $Ox$ до положительно ориентированного контура $C$. По формуле Грина:</p>
+$$\oint_C (2xy-y)\,dx + (x^2+x)\,dy = \iint_D 2\,dx\,dy = 2 \cdot \frac{9\pi}{2} = 9\pi.$$
+<p>Вдоль $NM$ выполнено $y = 0,\; dy = 0 \implies \int_{NM} = 0$, следовательно $A = 9\pi$.</p>`,
+          note: r`Замыкание контура отрезком оси $Ox$ даёт нулевой интеграл на отрезке и мгновенный ответ через площадь полукруга.`,
+          answer: r`$9\pi$`
+        },
+        t2_5: {
+          id: 't2_5', topic: 'T2',
+          statement: r`Найти модуль циркуляции векторного поля $\vec{a} = -3z\vec{i} + y^2\vec{j} + 2y\vec{k}$ вдоль контура $\Gamma:\; \begin{cases} x^2+y^2 = 4, \\ x - 3y - 2z = 1. \end{cases}$`,
+          steps: [
+            r`Контур $\Gamma$ — сечение цилиндра плоскостью. Примени формулу Стокса.`,
+            r`Найди ротор: $\operatorname{rot}\vec{a} = (2,\; -3,\; 0)$.`,
+            r`Из уравнения плоскости $z = \frac{x-3y-1}{2}$ возьми верхнюю нормаль $\vec{N} = \left(-\frac{1}{2},\; \frac{3}{2},\; 1\right)$.`,
+            r`Вычисли $\operatorname{rot}\vec{a}\cdot\vec{N} = -\frac{11}{2}$, умножь на площадь круга $4\pi$ и возьми модуль.`
+          ],
+          solution: r`<p>Натянем на $\Gamma$ часть плоскости $z = \frac{1}{2}x - \frac{3}{2}y - \frac{1}{2}$ над кругом $D:\; x^2+y^2 \le 4$. Вычислим ротор:</p>
+$$\operatorname{rot}\vec{a} = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ \partial_x & \partial_y & \partial_z \\ -3z & y^2 & 2y \end{vmatrix} = (2,\; -3,\; 0).$$
+<p>Для верхней нормали $\vec{N} = \left(-\frac{1}{2},\; \frac{3}{2},\; 1\right)$ имеем $\operatorname{rot}\vec{a}\cdot\vec{N} = -1 - \frac{9}{2} = -\frac{11}{2}$. По формуле Стокса:</p>
+$$|C| = \left|\iint_{x^2+y^2\le 4} \left(-\frac{11}{2}\right)dx\,dy\right| = \frac{11}{2}\cdot 4\pi = 22\pi.$$`,
+          answer: r`$22\pi$`
+        },
+        t2_6: {
+          id: 't2_6', topic: 'T2',
+          statement: r`Найти работу силы $\vec{F} = (x^2 - 2y)\vec{i} + (y^2 - 2x)\vec{j}$ при перемещении по отрезку $MN$, где $M(-4,0)$, $N(0,2)$.`,
+          steps: [
+            r`Проверь условие потенциальности: $P'_y = -2$, $Q'_x = -2$. Поле потенциально, уравнение отрезка не требуется.`,
+            r`Восстанови потенциал $U(x,y)$: $U = \int (x^2-2y)\,dx = \frac{x^3}{3} - 2xy + C(y) \implies U(x,y) = \frac{x^3+y^3}{3} - 2xy$.`,
+            r`Вычисли $A = U(0,2) - U(-4,0)$.`
+          ],
+          solution: r`<p>Проверим потенциальность: $P'_y = -2 = Q'_x$ на всей плоскости $\mathbb{R}^2$. Восстановим потенциал:</p>
+$$U(x,y) = \frac{x^3 + y^3}{3} - 2xy.$$
+$$A = U(0,2) - U(-4,0) = \frac{8}{3} - \left(-\frac{64}{3}\right) = \frac{72}{3} = 24.$$`,
+          note: r`Проверка $P'_y = Q'_x$ экономит время и исключает арифметические ошибки при параметризации отрезка.`,
+          answer: r`$24$`
+        },
+        t2_7: {
+          id: 't2_7', topic: 'T2',
+          statement: r`Найти работу силы $\vec{F} = (x^2 - y^2)\vec{i} + (x^2 + y^2)\vec{j}$ при перемещении по кривой $L:\; \frac{x^2}{9} + \frac{y^2}{4} = 1$, $y \ge 0$, от точки $M(3,0)$ до точки $N(-3,0)$.`,
+          steps: [
+            r`Отдели потенциальную часть: $(x^2\,dx + y^2\,dy) + (-y^2\,dx + x^2\,dy)$.`,
+            r`Интеграл от $d\left(\frac{x^3+y^3}{3}\right)$ от $(3,0)$ до $(-3,0)$ равен $-9 - 9 = -18$.`,
+            r`Для остатка параметризуй полуэллипс: $x = 3\cos t,\; y = 2\sin t,\; t \in [0; \pi]$, получи $\int_0^\pi (12\sin^3 t + 18\cos^3 t)\,dt$.`,
+            r`Интеграл от $\cos^3 t$ на $[0;\pi]$ равен $0$, а $12\int_0^\pi (1-\cos^2 t)\sin t\,dt = 16$. Сложи: $-18 + 16$.`
+          ],
+          solution: r`<p>Выделим полный дифференциал:</p>
+$$A = \left.\frac{x^3+y^3}{3}\right|_{(3,0)}^{(-3,0)} + \int_L (-y^2\,dx + x^2\,dy) = -18 + \int_0^\pi (12\sin^3 t + 18\cos^3 t)\,dt.$$
+<p>Так как $\int_0^\pi \cos^3 t\,dt = 0$, а $12\int_0^\pi (1-\cos^2 t)\sin t\,dt = 12\int_{-1}^1 (1-u^2)\,du = 16$, получаем $A = -18 + 16 = -2$.</p>`,
+          note: r`Тот же результат получается замыканием по оси $Ox$ через формулу Грина: $\oint_C = 16$, $\int_{NM} = 18$, $\int_L = 16 - 18 = -2$.`,
+          answer: r`$-2$`
+        },
+
+        // --- TOPIC 3: ПИ-1 (11) ---
+        t3_1: {
+          id: 't3_1', topic: 'T3',
+          statement: r`Вычислить площадь части сферы $x^2 + y^2 + z^2 = a^2$, заключённой внутри цилиндра $x^2 + z^2 = b^2$ ($0 < b < a$).`,
+          steps: [
+            r`Цилиндр вырезает на сфере две симметричные части ($y \ge 0$ и $y \le 0$). Удвой интеграл по половине $y = \sqrt{a^2 - x^2 - z^2}$.`,
+            r`Найди $dS = \sqrt{1+(y'_x)^2+(y'_z)^2}\,dx\,dz = \frac{a}{\sqrt{a^2-x^2-z^2}}\,dx\,dz$.`,
+            r`Перейди к полярным координатам в $Oxz$ ($r \in [0; b],\; \varphi \in [0; 2\pi]$) и вычисли $2\cdot 2\pi a\int_0^b \frac{r\,dr}{\sqrt{a^2-r^2}}$.`
+          ],
+          solution: r`<p>В силу симметрии относительно $Oxz$ удвоим площадь верхней половины $y = \sqrt{a^2-x^2-z^2}$ над кругом $x^2+z^2 \le b^2$. Имеем $dS = \frac{a}{\sqrt{a^2-x^2-z^2}}\,dx\,dz$. В полярных координатах:</p>
+$$S = 2\int_0^{2\pi} d\varphi \int_0^b \frac{a r\,dr}{\sqrt{a^2-r^2}} = 4\pi a\left[-\sqrt{a^2-r^2}\right]_0^b = 4\pi a\left(a - \sqrt{a^2-b^2}\right).$$`,
+          answer: r`$4\pi a\left(a - \sqrt{a^2-b^2}\right)$`
+        },
+        t3_2: {
+          id: 't3_2', topic: 'T3',
+          statement: r`Найти площадь поверхности (используя поверхностный интеграл 1-го рода): $x^2 + y^2 = 2x$, $z^2 \le x^2 + y^2$.`,
+          steps: [
+            r`Цилиндр $(x-1)^2+y^2 = 1$ имеет радиус $1$. Задай его параметрически: $x = 1+\cos\varphi,\; y = \sin\varphi,\; z = z$ ($\varphi \in [-\pi; \pi]$).`,
+            r`Найди элемент площади: $dS = |\vec{r}_\varphi \times \vec{r}_z|\,d\varphi\,dz = 1\,d\varphi\,dz$.`,
+            r`Подставь в ограничение: $z^2 \le 2x = 2(1+\cos\varphi) = 4\cos^2\frac{\varphi}{2} \implies |z| \le 2\cos\frac{\varphi}{2}$.`,
+            r`Вычисли $S = \int_{-\pi}^{\pi} d\varphi \int_{-2\cos(\varphi/2)}^{2\cos(\varphi/2)} dz = \int_{-\pi}^{\pi} 4\cos\frac{\varphi}{2}\,d\varphi$.`
+          ],
+          solution: r`<p>Параметризуем цилиндр $(x-1)^2+y^2=1$: $\vec{r}(\varphi, z) = (1+\cos\varphi,\; \sin\varphi,\; z)$, $\varphi \in [-\pi; \pi]$, $dS = d\varphi\,dz$.</p>
+<p>Условие $z^2 \le 2x = 4\cos^2\frac{\varphi}{2}$ даёт $|z| \le 2\cos\frac{\varphi}{2}$ (на $[-\pi;\pi]$ косинус неотрицателен):</p>
+$$S = \int_{-\pi}^{\pi} 4\cos\frac{\varphi}{2}\,d\varphi = \left.8\sin\frac{\varphi}{2}\right|_{-\pi}^{\pi} = 16.$$`,
+          note: r`Параметрическое задание вертикального цилиндра избавляет от разбиения на две полуокружности и сингулярности в $dS$.`,
+          answer: r`$16$`
+        },
+        t3_3: {
+          id: 't3_3', topic: 'T3',
+          statement: r`Найти площадь части поверхности $S:\; x = y^2 + z^2$, $z \le 0$, $y \le 0$, $0 \le x \le 2$.`,
+          steps: [
+            r`Проектируй $S$ на плоскость $Oyz$: область $D$ — третья четверть круга $y^2+z^2 \le 2$ ($y \le 0,\; z \le 0$).`,
+            r`Вычисли $dS = \sqrt{1+(x'_y)^2+(x'_z)^2}\,dy\,dz = \sqrt{1+4(y^2+z^2)}\,dy\,dz$.`,
+            r`В полярных координатах ($r \in [0;\sqrt{2}],\; \varphi \in [\pi; \frac{3\pi}{2}]$) вычисли $\frac{\pi}{2}\int_0^{\sqrt{2}} r\sqrt{1+4r^2}\,dr$.`
+          ],
+          solution: r`<p>Проекция на $Oyz$ — четверть круга радиуса $\sqrt{2}$. Элемент площади $dS = \sqrt{1+4(y^2+z^2)}\,dy\,dz$. В полярных координатах:</p>
+$$S = \frac{\pi}{2}\int_0^{\sqrt{2}} r\sqrt{1+4r^2}\,dr = \frac{\pi}{16}\left[\frac{2}{3}(1+4r^2)^{3/2}\right]_0^{\sqrt{2}} = \frac{\pi}{24}(27 - 1) = \frac{13\pi}{12}.$$`,
+          answer: r`$\frac{13\pi}{12}$`
+        },
+        t3_4: {
+          id: 't3_4', topic: 'T3',
+          statement: r`Найти площадь поверхности (используя поверхностный интеграл 1-го рода) $2z = x^2 + y^2$, если $x^2 + y^2 \le 1$, $y \le x$, $x \ge 0$, $y \ge 0$.`,
+          steps: [
+            r`Из $z = \frac{1}{2}(x^2+y^2)$ найди $dS = \sqrt{1+x^2+y^2}\,dx\,dy$.`,
+            r`Область $D$ в полярных координатах: $r \in [0; 1]$, $\varphi \in [0; \frac{\pi}{4}]$.`,
+            r`Вычисли $\frac{\pi}{4}\int_0^1 r\sqrt{1+r^2}\,dr$.`
+          ],
+          solution: r`<p>Для $z = \frac{1}{2}(x^2+y^2)$ имеем $dS = \sqrt{1+x^2+y^2}\,dx\,dy$. В полярных координатах ($r\in[0;1],\; \varphi\in[0;\frac{\pi}{4}]$):</p>
+$$S = \int_0^{\pi/4} d\varphi \int_0^1 r\sqrt{1+r^2}\,dr = \frac{\pi}{4}\left[\frac{(1+r^2)^{3/2}}{3}\right]_0^1 = \frac{\pi}{12}\left(2\sqrt{2} - 1\right).$$`,
+          answer: r`$\frac{\pi}{12}\left(2\sqrt{2} - 1\right)$`
+        },
+        t3_5: {
+          id: 't3_5', topic: 'T3',
+          statement: r`Вычислить массу части поверхности $z = \frac{1}{2}(x^2 + y^2)$ при $z \le 1$, если плотность $\mu(x,y,z) = z$.`,
+          steps: [
+            r`Проекция на $Oxy$: $x^2+y^2 \le 2$ (круг радиуса $\sqrt{2}$). Элемент площади $dS = \sqrt{1+x^2+y^2}\,dx\,dy$.`,
+            r`В полярных координатах: $m = \int_0^{2\pi} d\varphi \int_0^{\sqrt{2}} \frac{r^2}{2}\sqrt{1+r^2}\,r\,dr = \pi\int_0^{\sqrt{2}} r^3\sqrt{1+r^2}\,dr$.`,
+            r`Сделай замену $u = \sqrt{1+r^2}$ ($r^2 = u^2-1,\; r\,dr = u\,du,\; u \in [1; \sqrt{3}]$).`
+          ],
+          solution: r`<p>Проекция $D:\; x^2+y^2 \le 2$, $dS = \sqrt{1+r^2}\,r\,dr\,d\varphi$. Заменой $u = \sqrt{1+r^2} \in [1;\sqrt{3}]$:</p>
+$$m = \pi\int_0^{\sqrt{2}} r^3\sqrt{1+r^2}\,dr = \pi\int_1^{\sqrt{3}} (u^2-1)u^2\,du = \pi\left[\frac{u^5}{5} - \frac{u^3}{3}\right]_1^{\sqrt{3}} = \frac{2\pi(6\sqrt{3}+1)}{15}.$$`,
+          answer: r`$\frac{2\pi(6\sqrt{3}+1)}{15}$`
+        },
+        t3_6: {
+          id: 't3_6', topic: 'T3',
+          statement: r`Вычислить поверхностный интеграл первого рода $\iint_\Sigma (x^2+y^2+z^2)\,dS$, где $\Sigma$ — сфера $x^2+y^2+z^2 = 1$.`,
+          steps: [
+            r`На всей поверхности $\Sigma$ выполняется $x^2+y^2+z^2 = 1$, поэтому подынтегральную функцию заменяем на $1$.`,
+            r`Интеграл $\iint_\Sigma 1\,dS$ равен площади единичной сферы $4\pi R^2 = 4\pi$.`
+          ],
+          solution: r`<p>Используя уравнение сферы на самой поверхности $\Sigma$:</p>
+$$\iint_\Sigma (x^2+y^2+z^2)\,dS = \iint_\Sigma 1\,dS = 4\pi R^2 = 4\pi.$$`,
+          answer: r`$4\pi$`
+        },
+        t3_7: {
+          id: 't3_7', topic: 'T3',
+          statement: r`Вычислить поверхностный интеграл первого рода $\iint_\Sigma x^2 y z\,dS$, где $\Sigma$ — часть плоскости $x+y+z=1$, лежащая в первом октанте.`,
+          steps: [
+            r`Вырази $z = 1-x-y$, откуда $dS = \sqrt{1+(-1)^2+(-1)^2}\,dx\,dy = \sqrt{3}\,dx\,dy$.`,
+            r`Проекция на $Oxy$: треугольник $0 \le x \le 1,\; 0 \le y \le 1-x$.`,
+            r`Вычисли $\sqrt{3}\int_0^1 x^2\,dx \int_0^{1-x} y(1-x-y)\,dy = \frac{\sqrt{3}}{6}\int_0^1 x^2(1-x)^3\,dx$.`
+          ],
+          solution: r`<p>Из $z = 1-x-y$ получаем $dS = \sqrt{3}\,dx\,dy$:</p>
+$$I = \sqrt{3}\int_0^1 x^2\,dx \int_0^{1-x} y(1-x-y)\,dy = \frac{\sqrt{3}}{6}\int_0^1 x^2(1-3x+3x^2-x^3)\,dx = \frac{\sqrt{3}}{6}\cdot\frac{1}{60} = \frac{\sqrt{3}}{360}.$$`,
+          answer: r`$\frac{\sqrt{3}}{360}$`
+        },
+        t3_8: {
+          id: 't3_8', topic: 'T3',
+          statement: r`Найти статический момент $M_{yz}$ материальной поверхности $S:\; x = \sqrt{4 - y^2 - z^2}$, если $\mu = \frac{k}{x}$.`,
+          steps: [
+            r`По определению $M_{yz} = \iint_S x\mu\,dS$.`,
+            r`Подставь $\mu = \frac{k}{x}$: множитель $x$ сокращается, остаётся $k\iint_S dS$.`,
+            r`Поверхность $S$ — полусфера радиуса $R = 2$, её площадь равна $2\pi R^2 = 8\pi$.`
+          ],
+          solution: r`<p>Подставляем $\mu = \frac{k}{x}$ в формулу статического момента:</p>
+$$M_{yz} = \iint_S x\cdot\frac{k}{x}\,dS = k\iint_S dS = k \cdot 2\pi R^2 = 8\pi k.$$`,
+          answer: r`$8\pi k$`
+        },
+        t3_9: {
+          id: 't3_9', topic: 'T3',
+          statement: r`Найти площадь поверхности $S:\; z = \sqrt{x^2+y^2}$, $x^2+y^2 \le 2x$ (используя поверхностный интеграл 1-го рода).`,
+          steps: [
+            r`Для конуса $z = \sqrt{x^2+y^2}$ элемент площади равен $dS = \sqrt{2}\,dx\,dy$.`,
+            r`Область $x^2+y^2 \le 2x \iff (x-1)^2+y^2 \le 1$ — круг радиуса $1$ с площадью $\pi$.`,
+            r`Умножь $\sqrt{2}$ на площадь круга.`
+          ],
+          solution: r`<p>Для конуса $z = \sqrt{x^2+y^2}$ имеем $dS = \sqrt{2}\,dx\,dy$. Область проекции $(x-1)^2+y^2 \le 1$ имеет площадь $\pi$:</p>
+$$S = \iint_D \sqrt{2}\,dx\,dy = \pi\sqrt{2}.$$`,
+          answer: r`$\pi\sqrt{2}$`
+        },
+        t3_10: {
+          id: 't3_10', topic: 'T3',
+          statement: r`Найти площадь части поверхности $2x + 2y + z = 8a$, заключённой внутри цилиндра $x^2 + y^2 = R^2$ (используя поверхностный интеграл 1-го рода).`,
+          steps: [
+            r`Вырази $z = 8a - 2x - 2y \implies z'_x = -2,\; z'_y = -2$.`,
+            r`Вычисли $dS = \sqrt{1+4+4}\,dx\,dy = 3\,dx\,dy$.`,
+            r`Проинтегрируй константу $3$ по кругу радиуса $R$.`
+          ],
+          solution: r`<p>Так как $z'_x = -2,\; z'_y = -2$, получаем $dS = 3\,dx\,dy$:</p>
+$$S = \iint_{x^2+y^2\le R^2} 3\,dx\,dy = 3\pi R^2.$$`,
+          answer: r`$3\pi R^2$`
+        },
+        t3_11: {
+          id: 't3_11', topic: 'T3',
+          statement: r`Вычислить поверхностный интеграл первого рода $\iint_\Sigma \sqrt{x^2+y^2}\,dS$, где $\Sigma$ — часть поверхности конуса $x^2+y^2=z^2$, $z \in [0; 1]$.`,
+          steps: [
+            r`При $z \ge 0$ имеем $z = \sqrt{x^2+y^2}$, откуда $dS = \sqrt{2}\,dx\,dy$.`,
+            r`Проекция на $Oxy$ — круг $x^2+y^2 \le 1$.`,
+            r`В полярных координатах вычисли $\sqrt{2}\int_0^{2\pi} d\varphi \int_0^1 r^2\,dr$.`
+          ],
+          solution: r`<p>При $z \in [0;1]$ имеем $dS = \sqrt{2}\,dx\,dy$. В полярных координатах:</p>
+$$I = \sqrt{2}\int_0^{2\pi} d\varphi \int_0^1 r\cdot r\,dr = \frac{2\pi\sqrt{2}}{3}.$$`,
+          answer: r`$\frac{2\pi\sqrt{2}}{3}$`
+        },
+
+        // --- TOPIC 4: ПИ-2 (8) ---
+        t4_1: {
+          id: 't4_1', topic: 'T4',
+          statement: r`Вычислить $\iint_S x\,dy\,dz$, где $S$ — верхняя сторона части плоскости $2z - x - 2 = 0$, отсечённой плоскостями $y = 0$, $y = 3$, $x = 0$ ($x < 0$), $z = 0$.`,
+          steps: [
+            r`Вырази $z = 1 + \frac{x}{2}$. Проекция на $Oxy$ — прямоугольник $x \in [-2; 0],\; y \in [0; 3]$.`,
+            r`Для верхней стороны ($n_z > 0$) вектор нормали $\vec{N} = (-z'_x, -z'_y, 1) = \left(-\frac{1}{2}, 0, 1\right)$ имеет отрицательную компоненту $N_x$.`,
+            r`Поток поля $\vec{a} = (x, 0, 0)$ равен $\iint_{D_{xy}} \left(-\frac{x}{2}\right)dx\,dy = \int_0^3 dy \int_{-2}^0 \left(-\frac{x}{2}\right)dx$.`
+          ],
+          solution: r`<p>Из $z = 1 + \frac{x}{2}$ для верхней стороны получаем $\vec{N} = \left(-\frac{1}{2},\; 0,\; 1\right)$. Проекция $D_{xy} = [-2; 0]\times[0; 3]$:</p>
+$$\iint_S x\,dy\,dz = \int_0^3 dy \int_{-2}^0 \left(-\frac{x}{2}\right)dx = 3\left[-\frac{x^2}{4}\right]_{-2}^0 = 3.$$`,
+          note: r`Проектирование на $Oxy$ через $\vec{N} = (-z'_x, -z'_y, 1)$ автоматически учитывает знак $\cos\alpha < 0$.`,
+          answer: r`$3$`
+        },
+        t4_2: {
+          id: 't4_2', topic: 'T4',
+          statement: r`Найти поток вектора $\vec{a} = 2x\vec{i} + z\vec{k}$ через часть поверхности $S:\; z = 3x^2 + 2y^2 + 1$, вырезаемую поверхностью $x^2+y^2=4$. Нормаль образует острый угол с осью $Oz$.`,
+          steps: [
+            r`Нормаль образует острый угол с $Oz$ ($n_z > 0$): $\vec{N} = (-6x,\; -4y,\; 1)$.`,
+            r`Подставь $z = 3x^2+2y^2+1$ в $\vec{a}\cdot\vec{N} = -12x^2 + z = -9x^2 + 2y^2 + 1$.`,
+            r`Интегрируй по кругу $x^2+y^2 \le 4$ в полярных координатах (или используй $\iint_D x^2 = \iint_D y^2 = 4\pi$).`
+          ],
+          solution: r`<p>Для $n_z > 0$ имеем $\vec{N} = (-6x,\; -4y,\; 1)$, откуда $\vec{a}\cdot\vec{N} = -9x^2 + 2y^2 + 1$. На круге радиуса $2$ имеем $\iint_D 1 = 4\pi$ и $\iint_D x^2 = \iint_D y^2 = 4\pi$:</p>
+$$\Phi = (-9 + 2 + 1)\cdot 4\pi = -24\pi.$$`,
+          answer: r`$-24\pi$`
+        },
+        t4_3: {
+          id: 't4_3', topic: 'T4',
+          statement: r`Вычислить поток вектора $\vec{a} = x^2\vec{i} - \vec{j} + \vec{k}$ через верхнюю часть параболоида $z = 2 - x^2 - y^2$, отсечённую плоскостью $z = 1$.`,
+          steps: [
+            r`Проекция на $Oxy$: $2-x^2-y^2 \ge 1 \iff x^2+y^2 \le 1$.`,
+            r`Верхняя нормаль: $\vec{N} = (2x,\; 2y,\; 1)$, скалярное произведение $\vec{a}\cdot\vec{N} = 2x^3 - 2y + 1$.`,
+            r`Интегралы от нечётных функций $2x^3$ и $-2y$ по симметричному кругу равны $0$; остаётся площадь единичного круга.`
+          ],
+          solution: r`<p>Для верхней стороны $\vec{N} = (2x, 2y, 1)$, область проекции $D:\; x^2+y^2 \le 1$:</p>
+$$\Phi = \iint_D (2x^3 - 2y + 1)\,dx\,dy = \iint_D 1\,dx\,dy = \pi.$$`,
+          answer: r`$\pi$`
+        },
+        t4_4: {
+          id: 't4_4', topic: 'T4',
+          statement: r`Вычислить поток вектора $\vec{a} = x\vec{i} - 2y\vec{j} + z\vec{k}$ через внешнюю сторону цилиндрической поверхности $z = a^2 - x^2$, $0 \le y \le b$, $z \ge 0$, $x \ge 0$.`,
+          steps: [
+            r`Проекция на $Oxy$ — прямоугольник $0 \le x \le a,\; 0 \le y \le b$.`,
+            r`Внешняя нормаль направлена вверх: $\vec{N} = (2x,\; 0,\; 1)$.`,
+            r`Подставь $z = a^2-x^2$ в $\vec{a}\cdot\vec{N} = 2x^2 + (a^2-x^2) = a^2 + x^2$ и проинтегрируй по прямоугольнику.`
+          ],
+          solution: r`<p>Для внешней нормали $\vec{N} = (2x,\; 0,\; 1)$ получаем $\vec{a}\cdot\vec{N} = a^2 + x^2$:</p>
+$$\Phi = \int_0^b dy \int_0^a (a^2 + x^2)\,dx = b\left(a^3 + \frac{a^3}{3}\right) = \frac{4}{3}a^3 b.$$`,
+          note: r`Проверка по Остроградскому–Гауссу: $\operatorname{div}\vec{a} = 0$, из плоских граней ненулевой поток только через $y = b$, равный $-\frac{4}{3}a^3 b$.`,
+          answer: r`$\frac{4}{3}a^3 b$`
+        },
+        t4_5: {
+          id: 't4_5', topic: 'T4',
+          statement: r`Найти поток векторного поля $\vec{a} = y\vec{i} - x\vec{j} + \vec{k}$ через часть поверхности $S:\; x^2+y^2=z$, вырезаемой плоскостью $P:\; z = 4$ (нормаль внешняя к замкнутой поверхности, образуемой данными поверхностями).`,
+          steps: [
+            r`Чаша $z = x^2+y^2$ ограничивает тело снизу, поэтому внешняя нормаль направлена вниз: $\vec{N} = (2x,\; 2y,\; -1)$.`,
+            r`Вычисли $\vec{a}\cdot\vec{N} = 2xy - 2xy - 1 = -1$ и проинтегрируй по кругу $x^2+y^2 \le 4$.`,
+            r`Альтернативно (Остроградский–Гаусс): $\operatorname{div}\vec{a} = 0 \implies \Phi_S = -\Phi_P = -4\pi$.`
+          ],
+          solution: r`<p><strong>Способ 1:</strong> Внешняя нормаль направлена вниз ($n_z < 0$): $\vec{N} = (2x,\; 2y,\; -1)$, откуда $\vec{a}\cdot\vec{N} = -1$:</p>
+$$\Phi_S = \iint_{x^2+y^2\le 4} (-1)\,dx\,dy = -4\pi.$$
+<p><strong>Способ 2 (Остроградский–Гаусс):</strong> $\operatorname{div}\vec{a} = 0$, поток через верхнюю крышку $z=4$ равен $+4\pi$, значит $\Phi_S = -4\pi$.</p>`,
+          answer: r`$-4\pi$`
+        },
+        t4_6: {
+          id: 't4_6', topic: 'T4',
+          statement: r`Вычислить поток вектора $\vec{a} = z\vec{k}$ через верхнюю сторону части плоскости $x + 2y + 2z = 1$, заключённую между плоскостями координат.`,
+          steps: [
+            r`Для $\vec{a} = (0,0,z)$ и верхней стороны ($n_z > 0$) поток равен $\iint_{D_{xy}} z(x,y)\,dx\,dy$.`,
+            r`Геометрически это объём пирамиды в первом октанте с катетами $1,\; \frac{1}{2},\; \frac{1}{2}$.`,
+            r`Вычисли $\frac{1}{2}\int_0^{1/2} dy \int_0^{1-2y} (1-x-2y)\,dx$ или $V = \frac{1}{6}\cdot 1\cdot \frac{1}{2}\cdot \frac{1}{2}$.`
+          ],
+          solution: r`<p>Выражая $z = \frac{1-x-2y}{2}$ на треугольнике $0 \le y \le \frac{1}{2},\; 0 \le x \le 1-2y$:</p>
+$$\Phi = \frac{1}{2}\int_0^{1/2} dy \int_0^{1-2y} (1-2y-x)\,dx = \frac{1}{4}\int_0^{1/2} (1-2y)^2\,dy = \frac{1}{24}.$$`,
+          note: r`Через теорему Остроградского–Гаусса ($\operatorname{div}\vec{a} = 1$) поток сразу равен объёму тетраэдра $\frac{1}{6}\cdot 1\cdot\frac{1}{2}\cdot\frac{1}{2} = \frac{1}{24}$.`,
+          answer: r`$\frac{1}{24}$`
+        },
+        t4_7: {
+          id: 't4_7', topic: 'T4',
+          statement: r`Вычислить $\iint_\Sigma z\,dx\,dz$, где $\Sigma$ — верхняя сторона части плоскости $y - x - z = 1$, отсечённой координатными плоскостями.`,
+          steps: [
+            r`Пересечения с осями: $(-1,0,0),\; (0,1,0),\; (0,0,-1)$, значит $x \le 0,\; y \ge 0,\; z \le 0$.`,
+            r`Из $z = y - x - 1$ для верхней стороны получаем $\vec{N} = (1,\; -1,\; 1)$, откуда $\cos\beta < 0$.`,
+            r`Проектируя на $Oxz$ ($x \in [-1;0],\; z \in [-1-x; 0]$) со знаком минус: $-\iint_{D_{xz}} z\,dx\,dz = -\left(-\frac{1}{6}\right)$.`
+          ],
+          solution: r`<p>Для верхней стороны $z = y - x - 1$ имеем $\vec{N} = (1,\; -1,\; 1)$, следовательно, $\cos\beta < 0$. Проектируя на $Oxz$ ($x \in [-1;0],\; z \in [-1-x; 0]$):</p>
+$$\iint_\Sigma z\,dx\,dz = -\int_{-1}^0 dx \int_{-1-x}^0 z\,dz = \int_{-1}^0 \frac{(1+x)^2}{2}\,dx = \frac{1}{6}.$$`,
+          answer: r`$\frac{1}{6}$`
+        },
+        t4_8: {
+          id: 't4_8', topic: 'T4',
+          statement: r`Вычислить поток вектора $\vec{a} = x\vec{i} - y\vec{j}$ через внешнюю сторону части параболоида $z = 4 - x^2 - y^2$, отсекаемой плоскостью $z = 0$.`,
+          steps: [
+            r`Найди дивергенцию: $\operatorname{div}\vec{a} = 1 - 1 + 0 = 0$.`,
+            r`Замкни параболоид дном $S_0$ ($z=0,\; \vec{n}_0 = (0,0,-1)$): поток через $S_0$ равен $0$, т.к. $\vec{a}\cdot\vec{n}_0 = 0$.`,
+            r`По теореме Остроградского–Гаусса $\Phi_S = 0$.`
+          ],
+          solution: r`<p>Так как $\operatorname{div}\vec{a} = 1 - 1 = 0$, а на замыкающем круге $z = 0$ выполнено $\vec{a}\cdot(0,0,-1) = 0$, по формуле Остроградского–Гаусса $\Phi_S = 0$.</p>`,
+          note: r`Напрямую: $\vec{a}\cdot\vec{N} = 2(x^2-y^2)$, интеграл по кругу $x^2+y^2\le 4$ также равен $0$ по симметрии.`,
+          answer: r`$0$`
+        },
+
+        // --- TOPIC 5: РЯДЫ (7) ---
+        t5_1: {
+          id: 't5_1', topic: 'T5',
+          statement: r`Исследовать на сходимость ряд $\sum_{n=1}^{+\infty} \left(\sqrt{n+1}-\sqrt{n}\right)^\alpha \ln\frac{2n+1}{2n-1}$.`,
+          steps: [
+            r`Убедись, что $u_n > 0$ при всех $n \ge 1$.`,
+            r`Домножь на сопряжённое: $\sqrt{n+1}-\sqrt{n} = \frac{1}{\sqrt{n+1}+\sqrt{n}} \sim \frac{1}{2\sqrt{n}}$.`,
+            r`Преобразуй логарифм: $\ln\frac{2n+1}{2n-1} = \ln\left(1+\frac{2}{2n-1}\right) \sim \frac{1}{n}$.`,
+            r`Получи $u_n \sim \frac{1}{2^\alpha n^{\alpha/2 + 1}}$ и примени предельный признак сравнения с рядом Дирихле.`
+          ],
+          solution: r`<p>Члены ряда положительны. При $n \to \infty$:</p>
+$$\sqrt{n+1}-\sqrt{n} \sim \frac{1}{2\sqrt{n}}, \qquad \ln\frac{2n+1}{2n-1} = \ln\left(1+\frac{2}{2n-1}\right) \sim \frac{1}{n} \implies u_n \sim \frac{1}{2^\alpha n^{\frac{\alpha}{2}+1}}.$$
+<p>По предельному признаку сравнения ряд сходится при $\frac{\alpha}{2}+1 > 1 \iff \alpha > 0$ и расходится при $\alpha \le 0$.</p>`,
+          answer: r`Сходится при $\alpha > 0$, расходится при $\alpha \le 0$`
+        },
+        t5_2: {
+          id: 't5_2', topic: 'T5',
+          statement: r`Исследовать на сходимость ряд $\sum_{n=1}^{+\infty} \left(e^{\frac{1}{n}\cos\frac{1}{n}} - 1 - \frac{1}{n}\right)^\alpha$.`,
+          steps: [
+            r`Обозначь $x = \frac{1}{n} \to 0$. Первые члены сокращаются — разложи по формуле Тейлора.`,
+            r`Показатель экспоненты: $x\cos x = x - \frac{x^3}{2} + o(x^3)$.`,
+            r`Экспонента: $e^{x\cos x} = 1 + x + \frac{x^2}{2} + o(x^2) \implies e^{x\cos x} - 1 - x = \frac{x^2}{2} + o(x^2) \sim \frac{1}{2n^2}$.`,
+            r`Сравни $u_n \sim \frac{1}{2^\alpha n^{2\alpha}}$ с рядом Дирихле ($2\alpha > 1$).`
+          ],
+          solution: r`<p>Положим $x = \frac{1}{n} \to 0$:</p>
+$$x\cos x = x - \frac{x^3}{2} + o(x^3) \implies e^{x\cos x} - 1 - x = \frac{x^2}{2} + o(x^2) \sim \frac{1}{2n^2} > 0.$$
+<p>Отсюда $u_n \sim \frac{1}{2^\alpha n^{2\alpha}}$. По предельному признаку сравнения ряд сходится при $2\alpha > 1 \iff \alpha > \frac{1}{2}$ и расходится при $\alpha \le \frac{1}{2}$.</p>`,
+          answer: r`Сходится при $\alpha > \frac{1}{2}$, расходится при $\alpha \le \frac{1}{2}$`
+        },
+        t5_3: {
+          id: 't5_3', topic: 'T5',
+          statement: r`Исследовать на сходимость ряд $\sum_{n=1}^{+\infty} \left(e^{1 - \cos\frac{1}{n}} - 1\right)^\alpha \cdot \sin\frac{1}{\sqrt{n}}$.`,
+          steps: [
+            r`Используй эквивалентности: $1 - \cos\frac{1}{n} \sim \frac{1}{2n^2}$, значит $e^{1-\cos\frac{1}{n}} - 1 \sim \frac{1}{2n^2}$.`,
+            r`Второй множитель: $\sin\frac{1}{\sqrt{n}} \sim \frac{1}{\sqrt{n}}$.`,
+            r`Собери $u_n \sim \frac{1}{2^\alpha n^{2\alpha + 1/2}}$ и реши $2\alpha + \frac{1}{2} > 1$.`
+          ],
+          solution: r`<p>Члены ряда положительны. При $n \to \infty$:</p>
+$$e^{1-\cos\frac{1}{n}} - 1 \sim 1 - \cos\frac{1}{n} \sim \frac{1}{2n^2}, \qquad \sin\frac{1}{\sqrt{n}} \sim \frac{1}{n^{1/2}} \implies u_n \sim \frac{1}{2^\alpha n^{2\alpha + \frac{1}{2}}}.$$
+<p>По предельному признаку сравнения ряд сходится при $2\alpha + \frac{1}{2} > 1 \iff \alpha > \frac{1}{4}$ и расходится при $\alpha \le \frac{1}{4}$.</p>`,
+          answer: r`Сходится при $\alpha > \frac{1}{4}$, расходится при $\alpha \le \frac{1}{4}$`
+        },
+        t5_4: {
+          id: 't5_4', topic: 'T5',
+          statement: r`Исследовать на сходимость ряд $\sum_{n=1}^{+\infty} \frac{\ln(1+\ln n)}{\sqrt[4]{n^4+3n^2+1}\,\ln^3(n+2)}$.`,
+          steps: [
+            r`При $n \ge 2$ члены положительны. Оцени сверху, используя $\ln(1+\ln n) \le \ln n$.`,
+            r`Уменьши знаменатель: $\sqrt[4]{n^4+3n^2+1} > n$ и $\ln(n+2) > \ln n$, откуда $u_n < \frac{1}{n\ln^2 n}$.`,
+            r`Докажи сходимость $\sum_{n=2}^\infty \frac{1}{n\ln^2 n}$ по интегральному признаку Коши.`
+          ],
+          solution: r`<p>При $n \ge 2$ справедливы неравенства $\ln(1+\ln n) \le \ln n$, $\sqrt[4]{n^4+3n^2+1} > n$ и $\ln(n+2) > \ln n$, откуда:</p>
+$$0 < u_n < \frac{\ln n}{n\ln^3 n} = \frac{1}{n\ln^2 n}.$$
+<p>По интегральному признаку Коши $\int_2^{+\infty} \frac{dx}{x\ln^2 x} = \left.-\frac{1}{\ln x}\right|_2^{+\infty} = \frac{1}{\ln 2} < +\infty$, значит мажорирующий ряд сходится. Следовательно, исходный ряд сходится.</p>`,
+          answer: r`Ряд сходится`
+        },
+        t5_5: {
+          id: 't5_5', topic: 'T5',
+          statement: r`Исследовать на сходимость ряд $\sum_{n=1}^{+\infty} (n+1)\left(e^{\operatorname{tg}(\sqrt{n+1}-\sqrt{n})} - 1\right)^\alpha$.`,
+          steps: [
+            r`Найди асимптотику $\sqrt{n+1}-\sqrt{n} \sim \frac{1}{2\sqrt{n}}$.`,
+            r`Примени цепочку эквивалентностей: $e^{\operatorname{tg} u} - 1 \sim \operatorname{tg} u \sim u \sim \frac{1}{2\sqrt{n}}$.`,
+            r`Умножь на $n+1 \sim n$: $u_n \sim \frac{1}{2^\alpha n^{\alpha/2 - 1}}$, реши $\frac{\alpha}{2} - 1 > 1$.`
+          ],
+          solution: r`<p>При $n \to \infty$ имеем $\sqrt{n+1}-\sqrt{n} \sim \frac{1}{2\sqrt{n}}$, откуда:</p>
+$$u_n \sim n\left(\frac{1}{2\sqrt{n}}\right)^\alpha = \frac{1}{2^\alpha n^{\frac{\alpha}{2}-1}}.$$
+<p>По предельному признаку сравнения ряд сходится при $\frac{\alpha}{2}-1 > 1 \iff \alpha > 4$ и расходится при $\alpha \le 4$.</p>`,
+          answer: r`Сходится при $\alpha > 4$, расходится при $\alpha \le 4$`
+        },
+        t5_6: {
+          id: 't5_6', topic: 'T5',
+          statement: r`Исследовать на сходимость ряд $\sum_{n=1}^{+\infty} \left(e^{\frac{1}{n}} - 1 - \frac{1}{n}\right)^\alpha$.`,
+          steps: [
+            r`Так как $e^{1/n} > 1 + \frac{1}{n}$, члены ряда положительны.`,
+            r`Разложи экспоненту по Тейлору: $e^{1/n} - 1 - \frac{1}{n} = \frac{1}{2n^2} + o(n^{-2}) \sim \frac{1}{2n^2}$.`,
+            r`Сравни $u_n \sim \frac{1}{2^\alpha n^{2\alpha}}$ с рядом Дирихле.`
+          ],
+          solution: r`<p>По формуле Тейлора $e^{\frac{1}{n}} - 1 - \frac{1}{n} \sim \frac{1}{2n^2} > 0$, откуда $u_n \sim \frac{1}{2^\alpha n^{2\alpha}}$. Ряд сходится при $2\alpha > 1 \iff \alpha > \frac{1}{2}$ и расходится при $\alpha \le \frac{1}{2}$.</p>`,
+          answer: r`Сходится при $\alpha > \frac{1}{2}$, расходится при $\alpha \le \frac{1}{2}$`
+        },
+        t5_7: {
+          id: 't5_7', topic: 'T5',
+          statement: r`Исследовать на сходимость ряд $\sum_{n=1}^{+\infty} \left(e^{-\frac{1}{2n^2}} - \cos\frac{1}{n}\right)^\alpha$.`,
+          steps: [
+            r`Члены до $n^{-2}$ взаимно уничтожаются — раскладывай обе функции до $n^{-4}$ (обозначив $x = \frac{1}{n}$).`,
+            r`$e^{-x^2/2} = 1 - \frac{x^2}{2} + \frac{x^4}{8} + o(x^4)$ и $\cos x = 1 - \frac{x^2}{2} + \frac{x^4}{24} + o(x^4)$.`,
+            r`Вычти: $\left(\frac{1}{8}-\frac{1}{24}\right)x^4 = \frac{1}{12n^4} > 0$, откуда $u_n \sim \frac{1}{12^\alpha n^{4\alpha}}$.`
+          ],
+          solution: r`<p>При $x = \frac{1}{n} \to 0$ раскладываем до $x^4$:</p>
+$$e^{-\frac{x^2}{2}} - \cos x = \left(1 - \frac{x^2}{2} + \frac{x^4}{8}\right) - \left(1 - \frac{x^2}{2} + \frac{x^4}{24}\right) + o(x^4) = \frac{x^4}{12} + o(x^4) \sim \frac{1}{12n^4} > 0.$$
+<p>Тогда $u_n \sim \frac{1}{12^\alpha n^{4\alpha}}$, и ряд сходится при $4\alpha > 1 \iff \alpha > \frac{1}{4}$, расходится при $\alpha \le \frac{1}{4}$.</p>`,
+          answer: r`Сходится при $\alpha > \frac{1}{4}$, расходится при $\alpha \le \frac{1}{4}$`
+        }
+      };
+
+      // Map taskId -> array of variant numbers
+      const TASK_VARIANTS = {};
+      Object.keys(TASKS).forEach(id => { TASK_VARIANTS[id] = []; });
+      VARIANTS.forEach(v => {
+        v.tasks.forEach(id => {
+          if (TASK_VARIANTS[id]) TASK_VARIANTS[id].push(v.num);
+        });
+      });
+
+      // ==================== THEORY CONTENT (6 SUB-TABS) ====================
+      const THEORY_TABS = [
+        {
+          id: 'T1', label: '1. КИ-1',
+          html: r`
+            <h2 class="section-heading">Криволинейный интеграл 1-го рода</h2>
+            <div class="theory-body">
+              <p>Криволинейный интеграл первого рода $\int_C f(x,y,z)\,ds$ вычисляется по длине дуги кривой $C$. Он <strong>не зависит от направления обхода</strong>, линеен и аддитивен по участкам кривой.</p>
+
+              <div class="formula-block">
+                <p><strong>Сведение к определённому интегралу:</strong></p>
+                <ul>
+                  <li>Явная плоская кривая $y = y(x),\; x\in[a;b]$: &nbsp; $ds = \sqrt{1 + (y')^2}\,dx$.</li>
+                  <li>Параметрическая 2D $x(t), y(t),\; t\in[\alpha;\beta]$: &nbsp; $ds = \sqrt{(x')^2 + (y')^2}\,dt$.</li>
+                  <li>Параметрическая 3D $x(t), y(t), z(t),\; t\in[\alpha;\beta]$: &nbsp; $ds = \sqrt{(x')^2 + (y')^2 + (z')^2}\,dt$.</li>
+                </ul>
+              </div>
+
+              <h3>Как выбрать оптимальный способ решения</h3>
+              <ol>
+                <li>Если кривая — отрезок $AB$, используйте параметризацию $\vec{r}(t) = A + t(B-A),\; t\in[0;1]$: тогда $ds = |AB|\,dt$ — константа.</li>
+                <li>Если вдоль кривой подынтегральное выражение упрощается её уравнением (например, $x+y=1$ на гипотенузе), подставьте это значение сразу.</li>
+                <li>Для цепной линии используйте гиперболические функции $\operatorname{ch}, \operatorname{sh}$, чтобы снять корень в $ds$.</li>
+              </ol>
+
+              <h3>Физические приложения (плотность $\mu$)</h3>
+              <table class="ref-table">
+                <thead><tr><th>Величина</th><th>Формула</th><th>Примечание</th></tr></thead>
+                <tbody>
+                  <tr><td>Масса дуги</td><td>$m = \int_C \mu\,ds$</td><td>При $\mu = 1$ даёт длину $L$</td></tr>
+                  <tr><td>Центр тяжести</td><td>$x_c = \frac{1}{m}\int_C x\mu\,ds$</td><td>Аналогично $y_c, z_c$</td></tr>
+                  <tr><td>Момент инерции $J_x$ (2D)</td><td>$J_x = \int_C y^2\mu\,ds$</td><td>Расстояние до $Ox$ равно $|y|$</td></tr>
+                  <tr><td>Момент инерции $J_x$ (3D)</td><td>$J_x = \int_C (y^2+z^2)\mu\,ds$</td><td>Расстояние до $Ox$ равно $\sqrt{y^2+z^2}$</td></tr>
+                </tbody>
+              </table>
+
+              <div class="worked-example">
+                <span class="worked-example-label">Разбор типовой задачи</span>
+                <h3>Масса дуги полуокружности</h3>
+                <p><strong>Условие.</strong> Найти массу дуги полуокружности $x = 2\cos t,\; y = 2\sin t,\; t \in [0; \pi]$ с плотностью $\mu(x,y) = y + 1$.</p>
+                ${diagramHTML('th_t1')}
+                <p><strong>Решение.</strong> Находим производные: $x' = -2\sin t,\; y' = 2\cos t$, откуда $ds = \sqrt{4\sin^2 t + 4\cos^2 t}\,dt = 2\,dt$. Подставляем $y = 2\sin t$ и $ds$ в формулу массы:</p>
+                $$m = \int_0^\pi (2\sin t + 1)\cdot 2\,dt = 2\big[-2\cos t + t\big]_0^\pi = 2\big((2+\pi) - (-2)\big) = 8 + 2\pi.$$
+                <p><strong>Ответ:</strong> $8 + 2\pi$.</p>
+              </div>
+            </div>`
+        },
+        {
+          id: 'T2', label: '2. КИ-2 и циркуляция',
+          html: r`
+            <h2 class="section-heading">КИ-2, работа и циркуляция</h2>
+            <div class="theory-body">
+              <p>Криволинейный интеграл второго рода $\int_C \vec{F}\cdot d\vec{r} = \int_C P\,dx + Q\,dy + R\,dz$ выражает работу векторного поля вдоль ориентированной кривой $C$. Смена направления обхода меняет знак интеграла.</p>
+
+              <div class="formula-block">
+                <p><strong>Формула Грина</strong> (плоский замкнутый контур $C^+$, обход против часовой стрелки):</p>
+                $$\oint_{C^+} P\,dx + Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy.$$
+                <p><strong>Формула Стокса</strong> (пространственный замкнутый контур $\Gamma$, согласованный с нормалью $\vec{n}$ поверхности $S$):</p>
+                $$\oint_\Gamma \vec{a}\cdot d\vec{r} = \iint_S (\operatorname{rot}\vec{a}\cdot\vec{n})\,dS, \qquad \operatorname{rot}\vec{a} = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ \partial_x & \partial_y & \partial_z \\ P & Q & R \end{vmatrix}.$$
+              </div>
+
+              <h3>Как выбрать оптимальный способ решения</h3>
+              <ol>
+                <li><strong>Всегда сначала проверяйте потенциальность</strong> ($Q'_x = P'_y$ в 2D). Если условие выполнено в односвязной области, восстановите потенциал $U$ и вычислите $A = U(B) - U(A)$.</li>
+                <li><strong>Замкнутый плоский контур:</strong> применяйте формулу Грина. При обходе по часовой стрелке ставьте знак минус.</li>
+                <li><strong>Незамкнутый плоский контур:</strong> если $Q'_x - P'_y$ — константа или простая функция, замкните контур отрезком по координатной оси и примените Грина; либо отделите полный дифференциал $dU$.</li>
+                <li><strong>Замкнутый пространственный контур в плоскости:</strong> применяйте формулу Стокса, натянув плоский диск на $\Gamma$.</li>
+              </ol>
+
+              <div class="worked-example">
+                <span class="worked-example-label">Разбор типовой задачи</span>
+                <h3>Работа поля вдоль замкнутого треугольника</h3>
+                <p><strong>Условие.</strong> Вычислить работу поля $\vec{F} = (y^2 + x)\vec{i} + (2xy + 3x)\vec{j}$ вдоль контура $\triangle OAB$ с вершинами $O(0,0),\; A(2,0),\; B(0,2)$ против часовой стрелки.</p>
+                ${diagramHTML('th_t2')}
+                <p><strong>Решение.</strong> Контур замкнут и ориентирован положительно. Вычисляем $Q'_x - P'_y = (2y+3) - 2y = 3$. По формуле Грина:</p>
+                $$A = \iint_D 3\,dx\,dy = 3 \cdot S_{\triangle OAB} = 3 \cdot \frac{2\cdot 2}{2} = 6.$$
+                <p><strong>Ответ:</strong> $6$.</p>
+              </div>
+            </div>`
+        },
+        {
+          id: 'T3', label: '3. ПИ-1',
+          html: r`
+            <h2 class="section-heading">Поверхностный интеграл 1-го рода</h2>
+            <div class="theory-body">
+              <p>Поверхностный интеграл первого рода $\iint_S f(x,y,z)\,dS$ берётся по площади поверхности $S$ и не зависит от выбора стороны поверхности.</p>
+
+              <div class="formula-block">
+                <p><strong>Элемент площади поверхности $dS$:</strong></p>
+                <ul>
+                  <li>Явно $z = z(x,y)$: &nbsp; $dS = \sqrt{1 + (z'_x)^2 + (z'_y)^2}\,dx\,dy$ (аналогично для $x(y,z)$ и $y(x,z)$).</li>
+                  <li>Параметрически $\vec{r}(u,v)$: &nbsp; $dS = |\vec{r}_u \times \vec{r}_v|\,du\,dv$.</li>
+                </ul>
+              </div>
+
+              <h3>Таблица $dS$ для типовых поверхностей</h3>
+              <table class="ref-table">
+                <thead><tr><th>Поверхность</th><th>Элемент площади $dS$</th></tr></thead>
+                <tbody>
+                  <tr><td>Плоскость $Ax+By+Cz=D$</td><td>$\frac{\sqrt{A^2+B^2+C^2}}{|C|}\,dx\,dy$</td></tr>
+                  <tr><td>Конус $z = \sqrt{x^2+y^2}$</td><td>$\sqrt{2}\,dx\,dy$</td></tr>
+                  <tr><td>Параболоид $z = k(x^2+y^2)$</td><td>$\sqrt{1 + 4k^2(x^2+y^2)}\,dx\,dy$</td></tr>
+                  <tr><td>Сфера $x^2+y^2+z^2=R^2$ (половина)</td><td>$\frac{R}{\sqrt{R^2-x^2-y^2}}\,dx\,dy$</td></tr>
+                  <tr><td>Цилиндр радиуса $R$</td><td>$R\,d\varphi\,dz$</td></tr>
+                </tbody>
+              </table>
+
+              <p><strong>Физические приложения:</strong> площадь $S = \iint_S dS$, масса $m = \iint_S \mu\,dS$, статический момент $M_{yz} = \iint_S x\mu\,dS$.</p>
+
+              <div class="worked-example">
+                <span class="worked-example-label">Разбор типовой задачи</span>
+                <h3>Площадь части параболоида</h3>
+                <p><strong>Условие.</strong> Найти площадь части параболоида $z = x^2 + y^2$, вырезанной плоскостью $z = 2$.</p>
+                ${diagramHTML('th_t3')}
+                <p><strong>Решение.</strong> Находим $z'_x = 2x,\; z'_y = 2y \implies dS = \sqrt{1+4(x^2+y^2)}\,dx\,dy$. Проекция на $Oxy$ — круг $x^2+y^2 \le 2$. В полярных координатах:</p>
+                $$S = \int_0^{2\pi} d\varphi \int_0^{\sqrt{2}} r\sqrt{1+4r^2}\,dr = \frac{2\pi}{8}\left[\frac{2}{3}(1+4r^2)^{3/2}\right]_0^{\sqrt{2}} = \frac{\pi}{6}(27 - 1) = \frac{13\pi}{3}.$$
+                <p><strong>Ответ:</strong> $\frac{13\pi}{3}$.</p>
+              </div>
+            </div>`
+        },
+        {
+          id: 'T4', label: '4. ПИ-2 и поток',
+          html: r`
+            <h2 class="section-heading">ПИ-2 и поток векторного поля</h2>
+            <div class="theory-body">
+              <p>Поток векторного поля $\vec{a} = (P, Q, R)$ через ориентированную поверхность $S$ с единичной нормалью $\vec{n}$ определяется как $\Phi = \iint_S (\vec{a}\cdot\vec{n})\,dS = \iint_S P\,dy\,dz + Q\,dx\,dz + R\,dx\,dy$.</p>
+
+              <div class="formula-block">
+                <p><strong>Универсальная формула для $z = z(x,y)$:</strong></p>
+                $$\Phi = \pm\iint_{D_{xy}} (-P z'_x - Q z'_y + R)\,dx\,dy,$$
+                <p>где знак «$+$» отвечает верхней стороне ($n_z > 0$), а «$-$» — нижней стороне ($n_z < 0$). В $P, Q, R$ обязательно подставляется $z = z(x,y)$.</p>
+                <p><strong>Теорема Остроградского–Гаусса</strong> (замкнутая поверхность, внешняя нормаль):</p>
+                $$\oiint_S (\vec{a}\cdot\vec{n})\,dS = \iiint_V \operatorname{div}\vec{a}\,dV, \qquad \operatorname{div}\vec{a} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}.$$
+              </div>
+
+              <h3>Как выбрать оптимальный способ решения</h3>
+              <ol>
+                <li>Проверьте $\operatorname{div}\vec{a}$. Если $\operatorname{div}\vec{a} = 0$ или константа, замкните поверхность плоской крышкой $S_0$: тогда $\Phi_S = \iiint_V \operatorname{div}\vec{a}\,dV - \Phi_{S_0}$.</li>
+                <li>При прямом счёте на круге $x^2+y^2\le R^2$ сразу обнуляйте интегралы от нечётных функций и используйте $\iint_D x^2 = \iint_D y^2 = \frac{\pi R^4}{4}$.</li>
+              </ol>
+
+              <div class="worked-example">
+                <span class="worked-example-label">Разбор типовой задачи</span>
+                <h3>Поток через грань в первом октанте</h3>
+                <p><strong>Условие.</strong> Вычислить поток поля $\vec{a} = x\vec{i} + y\vec{j} + z\vec{k}$ через верхнюю сторону части плоскости $x + y + z = 2$ в первом октанте.</p>
+                ${diagramHTML('th_t4')}
+                <p><strong>Решение.</strong> Из $z = 2 - x - y$ для верхней стороны имеем $\vec{N} = (1, 1, 1)$, откуда $\vec{a}\cdot\vec{N} = x + y + z = 2$. Проекция $D_{xy}$ — треугольник площади $\frac{2\cdot 2}{2} = 2$:</p>
+                $$\Phi = \iint_{D_{xy}} 2\,dx\,dy = 2 \cdot 2 = 4.$$
+                <p><strong>Ответ:</strong> $4$.</p>
+              </div>
+            </div>`
+        },
+        {
+          id: 'T5', label: '5. Числовые ряды',
+          html: r`
+            <h2 class="section-heading">Числовые ряды с положительными членами</h2>
+            <div class="theory-body">
+              <div class="formula-block">
+                <p><strong>Эталонный ряд Дирихле:</strong> $\sum_{n=1}^{\infty} \frac{1}{n^p}$ сходится при $p > 1$ и расходится при $p \le 1$.</p>
+                <p><strong>Предельный признак сравнения:</strong> если $u_n > 0,\; v_n > 0$ и $\lim_{n\to\infty}\frac{u_n}{v_n} = c \in (0, +\infty)$, то ряды $\sum u_n$ и $\sum v_n$ сходятся или расходятся одновременно.</p>
+                <p><strong>Интегральный признак Коши:</strong> для положительной монотонно убывающей $f(x)$ ряд $\sum f(n)$ сходится одновременно с $\int_{N}^{\infty} f(x)\,dx$.</p>
+              </div>
+
+              <h3>Основные разложения Тейлора при $x \to 0$</h3>
+              <table class="ref-table">
+                <thead><tr><th>Функция</th><th>Разложение</th></tr></thead>
+                <tbody>
+                  <tr><td>$e^x$</td><td>$1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + o(x^3)$</td></tr>
+                  <tr><td>$\cos x$</td><td>$1 - \frac{x^2}{2!} + \frac{x^4}{4!} + o(x^4)$</td></tr>
+                  <tr><td>$\sin x,\; \operatorname{tg} x$</td><td>$\sin x = x - \frac{x^3}{6} + o(x^3)$, &nbsp; $\operatorname{tg} x = x + \frac{x^3}{3} + o(x^3)$</td></tr>
+                  <tr><td>$\ln(1+x)$</td><td>$x - \frac{x^2}{2} + o(x^2)$</td></tr>
+                </tbody>
+              </table>
+
+              <div class="worked-example">
+                <span class="worked-example-label">Разбор типовой задачи</span>
+                <h3>Исследование ряда с параметром</h3>
+                <p><strong>Условие.</strong> Исследовать на сходимость ряд $\sum_{n=1}^{\infty} \left(1 - \cos\frac{1}{n}\right)^\alpha \ln\left(1 + \frac{1}{\sqrt{n}}\right)$.</p>
+                ${diagramHTML('th_t5')}
+                <p><strong>Решение.</strong> Все члены положительны. При $n \to \infty$ имеем $1 - \cos\frac{1}{n} \sim \frac{1}{2n^2}$ и $\ln\left(1+\frac{1}{\sqrt{n}}\right) \sim \frac{1}{n^{1/2}}$. Тогда:</p>
+                $$u_n \sim \frac{1}{2^\alpha n^{2\alpha + \frac{1}{2}}}.$$
+                <p>По предельному признаку сравнения ряд сходится при $2\alpha + \frac{1}{2} > 1 \iff \alpha > \frac{1}{4}$ и расходится при $\alpha \le \frac{1}{4}$.</p>
+                <p><strong>Ответ:</strong> сходится при $\alpha > \frac{1}{4}$, расходится при $\alpha \le \frac{1}{4}$.</p>
+              </div>
+            </div>`
+        },
+        {
+          id: 'pitfalls', label: 'Типичные ошибки',
+          html: r`
+            <h2 class="section-heading">Типичные ошибки из экзаменационных билетов</h2>
+            <div class="theory-body">
+              <div class="warn-block">
+                <p><strong>1. Знак в формуле Грина при обходе по часовой стрелке (В5, В16, В20).</strong> В задаче $\oint_C (x^2-y^2)\,dx$ контур обходится по часовой стрелке. Без знака минус перед двойным интегралом ответ получается $+\frac{32}{5}$ вместо верного $-\frac{32}{5}$.</p>
+              </div>
+              <div class="warn-block">
+                <p><strong>2. Знак $\cos\beta$ для верхней стороны плоскости $y - x - z = 1$ (В16, В18).</strong> Для верхней стороны нормаль равна $\vec{N} = (1, -1, 1)$, поэтому её проекция на ось $Oy$ отрицательна ($\cos\beta < 0$). При проектировании $\iint_\Sigma z\,dx\,dz$ на $Oxz$ необходимо ставить минус.</p>
+              </div>
+              <div class="warn-block">
+                <p><strong>3. Забытая вторая половина сферы (В2 №3).</strong> Цилиндр $x^2+z^2=b^2$ вырезает на сфере $x^2+y^2+z^2=a^2$ две симметричные части ($y \ge 0$ и $y \le 0$). Интеграл по одной половине нужно умножить на $2$.</p>
+              </div>
+              <div class="warn-block">
+                <p><strong>4. Недостаточный порядок разложения Тейлора (В18 №5).</strong> В разности $e^{-\frac{1}{2n^2}} - \cos\frac{1}{n}$ члены порядка $1$ и $n^{-2}$ взаимно уничтожаются. Необходимо раскладывать обе функции до $n^{-4}$, чтобы получить главный член $\frac{1}{12n^4}$.</p>
+              </div>
+              <div class="warn-block">
+                <p><strong>5. Момент инерции $J_x$ в 2D и 3D (В5 №1 vs В20 №1).</strong> На плоскости $J_x = \int y^2\mu\,ds$, а в пространстве $J_x = \int (y^2 + z^2)\mu\,ds$. В варианте 20 кривая пространственная — потеря слагаемого $z^2$ ведёт к неверному ответу.</p>
+              </div>
+              <div class="warn-block">
+                <p><strong>6. Внешняя нормаль к чаше параболоида $z = x^2+y^2$ (В11, В15).</strong> Если тело ограничено снизу параболоидом $z = x^2+y^2$ и сверху плоскостью $z = 4$, внешняя нормаль к параболоиду направлена <em>вниз</em> ($n_z < 0$): $\vec{N} = (2x, 2y, -1)$.</p>
+              </div>
+            </div>`
+        }
+      ];
+
+      // ==================== APPLICATION STATE ====================
+      const state = {
+        tab: 'theory',
+        theorySub: 'T1',
+        variantNum: 2,
+        bankFilter: 'ALL',
+        bankSearch: '',
+        examTasks: [],
+        examShowAllAnswers: false,
+        timerSeconds: 90 * 60,
+        timerRunning: false,
+        timerInterval: null,
+        // Per-rendered-card UI state (ephemeral, no localStorage)
+        cardUI: {}
+      };
+
+      function getCardState(key) {
+        if (!state.cardUI[key]) {
+          state.cardUI[key] = { diagram: false, hints: 0, solution: false, answer: false };
+        }
+        return state.cardUI[key];
+      }
+
+      function generateExam() {
+        const byTopic = { T1: [], T2: [], T3: [], T4: [], T5: [] };
+        Object.values(TASKS).forEach(t => byTopic[t.topic].push(t.id));
+        state.examTasks = ['T1', 'T2', 'T3', 'T4', 'T5'].map(tid => {
+          const arr = byTopic[tid];
+          return arr[Math.floor(Math.random() * arr.length)];
+        });
+        state.examShowAllAnswers = false;
+        // Clear previous exam card UI states
+        Object.keys(state.cardUI).forEach(k => {
+          if (k.startsWith('exam:')) delete state.cardUI[k];
+        });
+      }
+      generateExam();
+
+      // ==================== TIMER (90 MINUTES) ====================
+      function formatTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = sec % 60;
+        return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+      }
+
+      function updateTimerDOM() {
+        const el = document.getElementById('exam-timer');
+        const notice = document.getElementById('exam-expired');
+        if (el) {
+          el.textContent = formatTime(state.timerSeconds);
+          el.classList.toggle('expired', state.timerSeconds === 0);
+        }
+        if (notice) {
+          notice.style.display = state.timerSeconds === 0 ? 'block' : 'none';
+        }
+      }
+
+      function toggleTimer() {
+        if (state.timerRunning) {
+          clearInterval(state.timerInterval);
+          state.timerRunning = false;
+        } else {
+          if (state.timerSeconds === 0) state.timerSeconds = 90 * 60;
+          state.timerRunning = true;
+          state.timerInterval = setInterval(() => {
+            if (state.timerSeconds > 0) {
+              state.timerSeconds--;
+              updateTimerDOM();
+            } else {
+              clearInterval(state.timerInterval);
+              state.timerRunning = false;
+              render();
+            }
+          }, 1000);
+        }
+        render();
+      }
+
+      function resetTimer() {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        state.timerSeconds = 90 * 60;
+        render();
+      }
+
+      // ==================== RENDERING ====================
+      const appEl = document.getElementById('app');
+
+      function renderMath(container) {
+        if (typeof renderMathInElement === 'function') {
+          renderMathInElement(container, {
+            delimiters: [
+              { left: '$$', right: '$$', display: true },
+              { left: '$', right: '$', display: false }
+            ],
+            throwOnError: false
+          });
+        }
+      }
+
+      function renderTaskCard(taskId, contextPrefix, numInList) {
+        const task = TASKS[taskId];
+        const topic = TOPICS[task.topic];
+        const uiKey = `${contextPrefix}:${taskId}`;
+        const ui = getCardState(uiKey);
+        const hasDiagram = Boolean(DIAGRAMS[taskId]);
+        const variants = TASK_VARIANTS[taskId] || [];
+
+        const variantLinks = variants.map(v =>
+          `<button type="button" class="variant-link" data-jump-variant="${v}">В${v}</button>`
+        ).join(', ');
+
+        const labelText = numInList
+          ? `Задание ${numInList} · ${topic.short}`
+          : `${topic.short} · ${topic.name}`;
+
+        const showAnswer = ui.answer || (contextPrefix === 'exam' && state.examShowAllAnswers);
+
+        let hintsHTML = '';
+        if (ui.hints > 0) {
+          const items = task.steps.slice(0, ui.hints).map((step, i) =>
+            `<div class="hint-item"><span class="hint-num">Шаг ${i + 1}.</span>${step}</div>`
+          ).join('');
+          hintsHTML = `<div class="task-panel">${items}</div>`;
+        }
+
+        let diagramPanelHTML = '';
+        if (hasDiagram && ui.diagram) {
+          diagramPanelHTML = `<div class="task-panel">${diagramHTML(taskId)}</div>`;
+        }
+
+        let solutionHTML = '';
+        if (ui.solution) {
+          solutionHTML = `<div class="task-panel">
+            ${hasDiagram ? diagramHTML(taskId) : ''}
+            ${task.solution}
+            ${task.note ? `<div class="solution-note"><strong>Почему этот способ оптимален:</strong> ${task.note}</div>` : ''}
+          </div>`;
+        }
+
+        let answerHTML = '';
+        if (showAnswer) {
+          answerHTML = `<div class="task-panel"><span class="answer-box"><strong>Ответ:</strong> ${task.answer}</span></div>`;
+        }
+
+        return `
+          <article class="task-card" data-ui-key="${uiKey}">
+            <div class="task-meta">
+              <span class="task-label">${labelText}</span>
+              <span class="task-variants">Встречается в: ${variantLinks}</span>
+            </div>
+            <div class="task-statement">${task.statement}</div>
+            <div class="task-actions">
+              ${hasDiagram ? `<button type="button" class="btn ${ui.diagram ? 'active-state' : ''}" data-action="diagram" data-key="${uiKey}">Чертёж</button>` : ''}
+              <button type="button" class="btn ${ui.hints > 0 ? 'active-state' : ''}" data-action="hint" data-key="${uiKey}" data-max="${task.steps.length}">
+                Подсказка (${ui.hints}/${task.steps.length})
+              </button>
+              ${ui.hints > 0 ? `<button type="button" class="link-subtle" data-action="hide-hints" data-key="${uiKey}">Скрыть</button>` : ''}
+              <button type="button" class="btn ${ui.solution ? 'active-state' : ''}" data-action="solution" data-key="${uiKey}">Полное решение</button>
+              <button type="button" class="btn ${showAnswer ? 'active-state' : ''}" data-action="answer" data-key="${uiKey}">Ответ</button>
+            </div>
+            ${diagramPanelHTML}
+            ${hintsHTML}
+            ${solutionHTML}
+            ${answerHTML}
+          </article>
+        `;
+      }
+
+      function renderTheory() {
+        const subButtons = THEORY_TABS.map(t =>
+          `<button type="button" class="sub-btn ${state.theorySub === t.id ? 'active' : ''}" data-theory-sub="${t.id}">${t.label}</button>`
+        ).join('');
+        const active = THEORY_TABS.find(t => t.id === state.theorySub) || THEORY_TABS[0];
+        return `<div class="sub-nav">${subButtons}</div>${active.html}`;
+      }
+
+      function renderVariants() {
+        const strip = VARIANTS.map(v =>
+          `<button type="button" class="variant-btn ${state.variantNum === v.num ? 'active' : ''}" data-variant="${v.num}">Вариант ${v.num}</button>`
+        ).join('');
+        const current = VARIANTS.find(v => v.num === state.variantNum) || VARIANTS[0];
+        const cards = current.tasks.map((id, idx) => renderTaskCard(id, `var${current.num}`, idx + 1)).join('');
+        return `
+          <div class="variant-strip">${strip}</div>
+          <h2 class="section-heading">Вариант ${current.num}</h2>
+          <div class="task-list">${cards}</div>
+        `;
+      }
+
+      function renderBank() {
+        const counts = { ALL: Object.keys(TASKS).length, T1: 0, T2: 0, T3: 0, T4: 0, T5: 0 };
+        Object.values(TASKS).forEach(t => counts[t.topic]++);
+
+        const filters = [
+          { id: 'ALL', label: `Все (${counts.ALL})` },
+          { id: 'T1', label: `КИ-1 (${counts.T1})` },
+          { id: 'T2', label: `КИ-2 (${counts.T2})` },
+          { id: 'T3', label: `ПИ-1 (${counts.T3})` },
+          { id: 'T4', label: `ПИ-2 (${counts.T4})` },
+          { id: 'T5', label: `Ряды (${counts.T5})` }
+        ].map(f =>
+          `<button type="button" class="sub-btn ${state.bankFilter === f.id ? 'active' : ''}" data-bank-filter="${f.id}">${f.label}</button>`
+        ).join('');
+
+        const q = state.bankSearch.trim().toLowerCase();
+        const filtered = Object.values(TASKS).filter(t => {
+          if (state.bankFilter !== 'ALL' && t.topic !== state.bankFilter) return false;
+          if (!q) return true;
+          const vText = (TASK_VARIANTS[t.id] || []).map(v => `в${v} вариант ${v}`).join(' ');
+          return (t.statement + ' ' + t.answer + ' ' + vText).toLowerCase().includes(q);
+        });
+
+        const cards = filtered.length
+          ? filtered.map(t => renderTaskCard(t.id, 'bank', null)).join('')
+          : `<div class="empty-state">Задачи по запросу не найдены.</div>`;
+
+        return `
+          <div class="sub-nav">${filters}</div>
+          <div class="search-row">
+            <span class="search-icon">${ICONS.search}</span>
+            <input type="search" id="bank-search" class="search-input" placeholder="Поиск по условию, формуле или номеру варианта (например: Стокс, параболоид, В18)..." value="${state.bankSearch.replace(/"/g, '&quot;')}" />
+          </div>
+          <div class="task-list">${cards}</div>
+        `;
+      }
+
+      function renderExam() {
+        const cards = state.examTasks.map((id, idx) => renderTaskCard(id, 'exam', idx + 1)).join('');
+        return `
+          <div class="exam-bar">
+            <div>
+              <div id="exam-timer" class="timer-display ${state.timerSeconds === 0 ? 'expired' : ''}">${formatTime(state.timerSeconds)}</div>
+              <div class="timer-meta">Пробная контрольная · 5 заданий · 90 минут</div>
+              <div id="exam-expired" class="timer-meta" style="color: var(--warn); font-weight: 600; display: ${state.timerSeconds === 0 ? 'block' : 'none'};">Время вышло (90 минут)</div>
+            </div>
+            <div class="exam-controls">
+              <button type="button" class="btn btn-primary" data-exam-action="toggle-timer">${state.timerRunning ? 'Пауза' : 'Старт'}</button>
+              <button type="button" class="btn" data-exam-action="reset-timer">Сбросить (90:00)</button>
+              <button type="button" class="btn" data-exam-action="new-exam">Сгенерировать новый вариант</button>
+              <button type="button" class="btn ${state.examShowAllAnswers ? 'active-state' : ''}" data-exam-action="toggle-answers">
+                ${state.examShowAllAnswers ? 'Скрыть все ответы' : 'Показать все ответы'}
+              </button>
+            </div>
+          </div>
+          <div class="task-list">${cards}</div>
+        `;
+      }
+
+      function render() {
+        // Update main nav active state
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === state.tab);
+        });
+
+        if (state.tab === 'theory') appEl.innerHTML = renderTheory();
+        else if (state.tab === 'variants') appEl.innerHTML = renderVariants();
+        else if (state.tab === 'bank') appEl.innerHTML = renderBank();
+        else if (state.tab === 'exam') appEl.innerHTML = renderExam();
+
+        renderMath(appEl);
+
+        // Preserve focus on search input when typing
+        const searchEl = document.getElementById('bank-search');
+        if (searchEl) {
+          searchEl.addEventListener('input', (e) => {
+            state.bankSearch = e.target.value;
+            const pos = e.target.selectionStart;
+            render();
+            const nextInput = document.getElementById('bank-search');
+            if (nextInput) {
+              nextInput.focus();
+              nextInput.setSelectionRange(pos, pos);
+            }
+          });
+        }
+      }
+
+      // ==================== EVENT DELEGATION ====================
+      document.querySelector('.main-nav').addEventListener('click', (e) => {
+        const btn = e.target.closest('.nav-btn');
+        if (!btn) return;
+        state.tab = btn.dataset.tab;
+        render();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      });
+
+      appEl.addEventListener('click', (e) => {
+        const theoryBtn = e.target.closest('[data-theory-sub]');
+        if (theoryBtn) {
+          state.theorySub = theoryBtn.dataset.theorySub;
+          render();
+          return;
+        }
+
+        const varBtn = e.target.closest('[data-variant]');
+        if (varBtn) {
+          state.variantNum = Number(varBtn.dataset.variant);
+          render();
+          return;
+        }
+
+        const jumpBtn = e.target.closest('[data-jump-variant]');
+        if (jumpBtn) {
+          state.variantNum = Number(jumpBtn.dataset.jumpVariant);
+          state.tab = 'variants';
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        }
+
+        const bankFilterBtn = e.target.closest('[data-bank-filter]');
+        if (bankFilterBtn) {
+          state.bankFilter = bankFilterBtn.dataset.bankFilter;
+          render();
+          return;
+        }
+
+        const examBtn = e.target.closest('[data-exam-action]');
+        if (examBtn) {
+          const act = examBtn.dataset.examAction;
+          if (act === 'toggle-timer') toggleTimer();
+          else if (act === 'reset-timer') resetTimer();
+          else if (act === 'new-exam') { generateExam(); render(); }
+          else if (act === 'toggle-answers') { state.examShowAllAnswers = !state.examShowAllAnswers; render(); }
+          return;
+        }
+
+        const actionBtn = e.target.closest('[data-action]');
+        if (actionBtn) {
+          const act = actionBtn.dataset.action;
+          const key = actionBtn.dataset.key;
+          const ui = getCardState(key);
+
+          if (act === 'diagram') ui.diagram = !ui.diagram;
+          else if (act === 'hint') {
+            const max = Number(actionBtn.dataset.max);
+            if (ui.hints < max) ui.hints++;
+          } else if (act === 'hide-hints') {
+            ui.hints = 0;
+          } else if (act === 'solution') {
+            ui.solution = !ui.solution;
+          } else if (act === 'answer') {
+            ui.answer = !ui.answer;
+          }
+          render();
+        }
+      });
+
+      // Wait for KaTeX scripts to load before initial render
+      window.addEventListener('DOMContentLoaded', () => {
+        render();
+      });
+      window.addEventListener('load', () => {
+        renderMath(appEl);
+      });
+    })();
+  </script>
+</body>
+</html>
